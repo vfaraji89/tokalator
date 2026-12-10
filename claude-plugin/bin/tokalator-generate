@@ -18,6 +18,7 @@ SKIP_DIRS = {'.git', '.venv', 'venv', 'env', 'node_modules', '__pycache__', '.ne
              'dist', 'build', '.tox', '.mypy_cache', '.entire', 'coverage', '.turbo'}
 SUPPORTED = {'.py', '.js', '.jsx', '.ts', '.tsx', '.mjs', '.cjs'}
 MAX_BYTES = 1_000_000
+SCRIPTS = {'tokalator-generate', 'tokalator-brief', 'tokalator-install'}  # extensionless Python entry points
 
 
 def cell(value):
@@ -46,7 +47,7 @@ def source_paths(root):
         rel = Path(name)
         if any(p in SKIP_DIRS or p.startswith('.') for p in rel.parts):
             continue
-        if rel.suffix not in SUPPORTED and rel.name != 'package.json' and rel.name != 'tokalator-generate':
+        if rel.suffix not in SUPPORTED and rel.name != 'package.json' and rel.name not in SCRIPTS:
             continue
         path = root / rel
         if not path.is_file() or any(p.is_symlink() for p in [path, *path.parents] if p != root.parent):
@@ -132,7 +133,7 @@ def scan(root):
                 warnings.append(f'{name}: invalid package manifest')
             continue
         try:
-            symbols, imports, summary = python_details(text) if path.suffix == '.py' or path.name == 'tokalator-generate' else js_details(text)
+            symbols, imports, summary = python_details(text) if path.suffix == '.py' or path.name in SCRIPTS else js_details(text)
         except SyntaxError as error:
             symbols, imports, summary = [], [], 'Parse failed; read source'
             warnings.append(f'{name}:{error.lineno}: Python syntax error; symbols unavailable')

@@ -17,9 +17,23 @@ From a release archive, point `--plugin-dir` at the extracted folder instead.
 | `/tokalator-glossary:refresh-context` | Regenerate both files now |
 | `/tokalator-glossary:code-review` | Refresh, then ask the agent for a review |
 
-Hooks (check them with `/hooks`): **SessionStart** refreshes; a prompt mentioning review refreshes first;
+Map hooks (check them with `/hooks`): **SessionStart** refreshes; a prompt mentioning review refreshes first;
 **Stop** refreshes after a completed turn (not after an interrupt). Use one installation per repository:
 don't also enable a standalone copy of these hooks.
+
+## Subagent briefing (prototype)
+
+Subagents start with an empty context, and Explore and Plan skip CLAUDE.md. Two more hooks give each
+subagent the part of the maps that matches its task: **PreToolUse** on the Agent tool saves the task's
+search terms (not the prompt), and **SubagentStart** adds the matching files and declarations to the
+subagent's context, up to 6,000 characters. Nothing is added when nothing matches. No model calls.
+
+```sh
+python3 claude-plugin/bin/tokalator-brief --root . --preview "find where invoices are totalled"
+```
+
+`TOKALATOR_BRIEFING=off` turns it off; `TOKALATOR_BRIEFING_CHARS` changes the cap. Design and benchmark
+plan: [docs/proposals/subagent-briefing.md](../docs/proposals/subagent-briefing.md).
 
 ## Without Claude Code
 
