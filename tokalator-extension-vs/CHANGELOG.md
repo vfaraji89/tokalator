@@ -13,6 +13,7 @@ Tokalator now follows Claude Code only: one tool, followed properly, for people 
 - Session and Harness use the same flat layout as Tokalog: plain headings with a line between sections, one style for bars, legends and switches, model names instead of ids, and room for long titles in a narrow sidebar.
 - Plugin: `/tokalator:route` sets which kind of work goes to which model and how many agents a prompt may start, per project. Hooks enforce it. Off until you turn it on.
 - Plugin: `/tokalator-panel` opens a live panel beside the chat in the Claude Code app, in the style of the Tokalog tab: totals for the day, week and year, the 20-week heatmap, tokens per prompt, model mix and top projects. It updates after each reply.
+- Plugin: the license is now AGPL-3.0-or-later, like the rest of Tokalator, because the plugin includes the AGPL server. Copies published before 4.26.0 stay under MIT.
 - `tokalator.agent` chooses where Claude Code opens when it writes files: a terminal or its VS Code panel.
 - Write Agent Instructions, Check Agent Instructions and the memory list cover the files Claude Code loads. The checks skill is written to `.claude/skills` only.
 - The model catalog in the extension lists Claude models only. A remote catalog update cannot add others.
