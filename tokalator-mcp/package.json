@@ -13,7 +13,7 @@
     "dev": "tsc --watch",
     "sync": "node scripts/sync.mjs",
     "prebuild": "node scripts/sync.mjs",
-    "test": "node --test test/ ../action/test/",
+    "test": "node --test test/*.test.mjs ../action/test/*.test.mjs",
     "bundle": "node scripts/bundle.mjs",
     "bundle:action": "node scripts/bundle.mjs ../action/dist cli"
   },
