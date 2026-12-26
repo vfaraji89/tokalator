@@ -4,7 +4,7 @@
 
 [Install](https://marketplace.visualstudio.com/items?itemName=vfaraji89.tokalator) · [Try it in your browser](https://tokalator.ai/extension) · [Changelog](https://github.com/vfaraji89/tokalator/blob/main/tokalator-extension-vs/CHANGELOG.md) · Free and open source (AGPL-3.0)
 
-<img src="media/readme/recap.png" alt="Tokalog year recap card with sample data" width="560">
+<img src="https://raw.githubusercontent.com/vfaraji89/tokalator/main/tokalator-extension-vs/media/readme/recap.png" alt="Tokalog year recap card with sample data" width="560">
 
 Works with Claude Code in VS Code and in the terminal. It reads the session logs Claude Code already keeps on your machine, so there is nothing to set up.
 
