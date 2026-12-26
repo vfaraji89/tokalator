@@ -1,5 +1,117 @@
 # Changelog
 
+## 4.26.0 (2026-12-26)
+
+Tokalator now follows Claude Code only: one tool, followed properly, for people who use it every day. This is the first Marketplace release after 4.2.0, so it also includes everything listed under 4.20.0 below, apart from the Codex and Copilot parts.
+
+### Changed
+
+- The dashboard, status bar, alerts and workspace tools read and serve Claude Code only. The Session tab opens straight on your current session, with no agent chips.
+- Insights and Tokalog are one tab, Tokalog, in a new layout: usage by day, week and year, the insight of the week, the heatmap and streak, tokens per prompt, model mix, top projects, questions you can ask, and the year recap. Usage limits moved to the Session tab.
+- The year recap shows the whole year as a wheel: a ray for every day, a ring of months, the longest streak, the busiest day, the main model and your totals. It opens in a tab where you save it as PNG or SVG. In December it has a Christmas tree.
+- The main number of each tab sits in Tokalator's wooden abacus frame.
+- Session and Harness use the same flat layout as Tokalog: plain headings with a line between sections, one style for bars, legends and switches, model names instead of ids, and room for long titles in a narrow sidebar.
+- Plugin: `/tokalator:route` sets which kind of work goes to which model and how many agents a prompt may start, per project. Hooks enforce it. Off until you turn it on.
+- Plugin: `/tokalator-panel` opens a live panel beside the chat in the Claude Code app, in the style of the Tokalog tab: totals for the day, week and year, the 20-week heatmap, tokens per prompt, model mix and top projects. It updates after each reply.
+- `tokalator.agent` chooses where Claude Code opens when it writes files: a terminal or its VS Code panel.
+- Write Agent Instructions, Check Agent Instructions and the memory list cover the files Claude Code loads. The checks skill is written to `.claude/skills` only.
+- The model catalog in the extension lists Claude models only. A remote catalog update cannot add others.
+- The download is smaller: the OpenAI tokenizer is gone.
+- The dashboard footer links to tokalator.ai and to Applied AI, Simplified, also from the author.
+
+### Fixed
+
+- With `tokalator.costDisplay` set to `tokens`, no dollar amount is shown on any tab. Harness costs, model prices and resume estimates used to stay.
+- Hook checks match the current Claude Code documentation: seven newer events such as `PostToolBatch` and `Interrupt` are known, a hook narrowed with `if` is not called unmatched, scripts passed in `args` are checked, `mcp_tool` hooks show their tool, and a hook defined twice is reported as running once.
+- Per-turn costs and suggested savings price 1-hour cache writes at the 1-hour rate. They used the lower 5-minute rate, while totals were already right. The first refresh reads your sessions once more to correct saved numbers.
+- The tokens loaded before you type are right for sessions that used subagents. A subagent's smaller tool list used to replace the main one, so they read about half.
+- A downloaded price list older than the one in the extension is ignored. A saved copy from an earlier version used to bring old prices back after an update.
+- Prompt counts include messages typed while Claude is working and leave out compaction summaries.
+- A turn ends at its last message. It used to run until your next prompt, so a pause could turn a short task into a "long run" in model advice.
+- The cost check against Claude Code compares the same stretch of the session.
+- Status line: the percentage matches the tokens beside it. Since 2.1.336 Claude Code measures its own percentage against the auto-compact window; the dot turns red from 80% of that. It now also shows a cold cache with the tokens to rebuild, cache misses with their cause, and the plan limit closest to full.
+- `doctor` says how many sessions suggestions still need, as `harness` does. It used to say "None".
+- `updates` and `next` work when their cache folder cannot be written. `usage` groups by repository, not by subfolder or worktree.
+- The dot in the sessions list is round again. It was stretched across the row.
+- A session in a git worktree is listed under its repository, not the worktree's folder name.
+- Plugin: the bundled MCP server starts. It crashed on launch, so its tools were missing in Claude Code.
+- Plugin: `/tokalator:doctor` runs. It passed an empty project folder and stopped with an error.
+- Plugin: `/tokalator:route max` and `set` save a setting without turning routing on, and a damaged settings file gives a short message instead of a stack trace.
+- Usage and harness reports run from a subfolder find the logs of the nearest parent folder. When nothing is found, they name the folder searched and folders with recent logs.
+- `/tokalator:tokalog` shows its report when the ledger cannot be saved, as in a sandboxed session.
+- Plugin: the SessionStart hook refreshes `GLOSSARY.md` and `SITE-MAP.md` only where `/tokalator:refresh-context` has created them. It used to write both into every folder you opened, and could replace files of the same name that you wrote.
+- A transcript that cannot be read is tried again on the next sync. It used to be skipped until it changed.
+- Status lines running in parallel cannot damage the saved plan limits, and that file is readable by you only.
+
+### Removed
+
+- The `@tokalator` chat commands. They ran in VS Code's own chat, not in Claude Code. The dashboard and the Command Palette do the same jobs.
+- Tab relevance scores, pinned files and the button that closed low-relevance tabs. Claude Code does not read your open tabs, so the score said nothing about its context. Open files are now listed by estimated tokens, largest first.
+- Commands `Tokalator: Optimize`, `Pin File`, `Unpin File` and `Clear All Pinned Files`, and the setting `tokalator.relevanceThreshold`.
+- Codex, Copilot Chat and Copilot CLI usage, their limits and plans, and the All tab.
+- Commands `Tokalator: Compare Agents` and `Tokalator: Set Copilot Billing Token`.
+- Settings `tokalator.agents.*`, `tokalator.trends.*`, `tokalator.plan.*` and `tokalator.plans.*`. Leftover values in your settings are ignored.
+- The Copilot instructions file that Secure Workspace used to add. An existing one is left alone.
+- CLI: `--copilot-billing`, and `--plan` for anything but `claude=`.
+
+Still need Codex or Copilot? The 4.20.0 VSIX on [GitHub Releases](https://github.com/vfaraji89/tokalator/releases) reads them. It is not supported.
+
+## 4.20.0 (2026-12-26)
+
+Download only, from GitHub Releases. This is the last build that reads Codex and Copilot. It is not on the Marketplace and gets no fixes. Use 4.26 for Claude Code.
+
+### Fixed
+
+- Dashboard text follows your VS Code font size, in the sidebar and in the editor tab. At the default size nothing is smaller than about 11px.
+- Secure Workspace:
+  - `Read(./.env)` counts as covering only the top folder, not every nested `.env`.
+  - A rule starting with a single `/` in `~/.claude/settings.json` points into `~/.claude/`, as in Claude Code, not into the project. Rules written as `//...` or `~/...` now count as coverage, and deny rules in managed settings are read.
+  - On Windows, nested secret files that git ignores are no longer reported as not ignored.
+  - Apply All adds `.env*` to `.gitignore` even when a line such as `.env*.local` is already there, keeps `!.env.example` after it, and adds the secret file types it detected but never added (`.htpasswd`, `.netrc`, `secrets.yml`, `secrets.yaml`, `*.keystore`, `*.jks`).
+  - `@tokalator /secure` no longer says the workspace is protected across all AI agents. It says what deny rules leave open (environment variables, and commands such as `grep -r` that read files without naming them) and how to close it on your platform.
+
+### Added
+
+- New dashboard: Session, Harness and Insights tabs. Session lists your recent Claude Code sessions with context used, cache time left and what resuming costs against starting fresh, and marks a session that is losing quality (repeated reads, error loops, compactions).
+- Insights tab and Tokalog 0.26: a ledger in `~/.tokalog` that keeps daily counts after Claude Code deletes its transcripts, with a 20-week heatmap, streak, tokens per prompt, model mix and top projects. No prompt text is stored.
+- `Tokalog: Save Year Recap`: your year as an SVG image, without project names.
+- Claude Opus 5.6 and Claude Sonnet 5.6 in the model catalog.
+- Workspace tools send the work to your own agent instead of filling a template. `tokalator.agent` picks Claude Code (terminal or panel), Codex, Copilot Chat or a VS Code language model. Tokalator gathers the facts, sends the prompt, then checks paths, commands and token count in the written files, with an Ask AI to fix action.
+- `Tokalator: Write Handoff Note`, also on the usage limit alert: goal, files, decisions, open todos and last commands from the last Claude Code session. Tokens, keys and passwords are removed.
+- `Tokalator: Check Agent Instructions`: tokens each agent loads per session, stale paths, commands and imports, duplicate lines, and the wrong package manager.
+- `Tokalator: Hide Large Files from Agents`: adds Claude Code deny rules and VS Code search exclusions for the lockfiles, build output and large files you pick.
+- Next command: the Session findings start with the one Claude Code command worth running next (`/compact`, `/clear`, `/btw`, `/branch`, `/fork`, `/recap`, `/mcp disable`, `/memory`, `/autocompact`, `/fewer-permission-prompts`, `/effort low`), with the numbers behind it, a Copy chip and dismiss. Each rule fires only on evidence from your own logs and only when your installed Claude Code has the command. MCP and memory findings get the same copy chip.
+- Claude Code update frame on the Session tab: installed and latest version, `claude update` to copy, up to three changes that touch the tools, MCP servers, hooks, skills, commands and models you use, and a warning for removed commands you still type. The public changelog and commands page are downloaded at most once a day; `tokalator.claudeCodeUpdates` turns it off.
+- CLI `tokalator updates` and `tokalator next`, a `↑ <version>` status line segment read from the local cache, and MCP tools `claude_code_updates` and `next_command`.
+- Critical Claude Code security checks in Secure Workspace. Failing checks and their fix appear in its result, in Show Details and in `@tokalator /secure`, and the dashboard shows how many to fix. The checks:
+  - `Read` deny rules cover `.env` and `.env.*`.
+  - No secret-looking values in `.claude/settings.json` (`env` included) or `.mcp.json`. Only the key is named, never the value.
+  - git ignores `.env` files and does not track `.claude/settings.local.json`.
+  - `bypassPermissions` is not the default mode in any settings file.
+  - No allow rule for every command (`Bash`, `Bash(*)`), and runners such as `Bash(git *)`, `Bash(npx *)` or `Bash(docker exec *)` name the subcommand.
+  - Secret environment variables, by name only, are hidden from Bash with `sandbox.credentials.envVars` (not on native Windows, which has no sandbox) or `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB`.
+  - The sandbox is on. On macOS and Linux it suggests `/sandbox` (Linux needs `bubblewrap` and `socat` first). Native Windows has no sandbox, so it suggests running Claude Code in WSL2.
+  - No `.claudeignore` (Claude Code ignores it), no user path rules with a single leading `/`, no `enableAllProjectMcpServers`, and no sandbox access to every Unix socket or to `docker.sock`.
+
+### Changed
+
+- Faster: instruction files are counted once and recounted only when one is added or removed; Codex and Copilot CLI logs are read from where the last read stopped; files over 100 KB are recounted after edits settle; files over 1 MB use a sampled count, marked "(sampled)".
+- Security checks run git in the background instead of blocking the editor.
+- The extension bundle is 281 KB instead of 3.4 MB; tokenizer data loads on first use.
+- `tokalator.autoRefreshInterval` defaults to 15 seconds and cannot go below 5 seconds.
+- The status bar follows agent sessions while the dashboard is closed.
+- Each agent has its own bead wherever it is named (dashboard chips, header, Today rows, status bar tooltip, CLI): orange Claude Code, pearl Codex, green Copilot.
+- Claude Code logs are read only for the workspace and its subfolders, never a sibling folder with a similar name.
+
+### Removed
+
+- Template output for agent instructions, the checks skill and code maps. `/settings-gen`, `/skill-gen` and `/codemap` now send a prompt to your agent, with `apply`.
+- Price Watch (`Tokalator: Price Watch Report`, `@tokalator /pricewatch` and its dashboard row). Prices still come from the dated catalog, and Refresh Pricing Catalog still updates it.
+- Dependency Check (beta) and `tokalator.dependencyCheck.auto`. It repeated what `pnpm audit`, `npm audit` and Dependabot already report, missed most packages in pnpm 11 lockfiles (which hold two YAML documents), and did nothing for agent context. No package names are sent anywhere now.
+- The `tokalator.enableSessionLogging` research setting.
+- The `Tokalator: Take the 1-Minute Survey` command. Feedback stays.
+- The OpenCode reader, which was never enabled.
+
 ## 4.2.0 (2026-10-10)
 
 ### Fixed

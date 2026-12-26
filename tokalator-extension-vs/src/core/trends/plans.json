@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-11-20",
+  "sources": {
+    "claude": "https://claude.com/pricing"
+  },
+  "plans": [
+    {
+      "id": "pro",
+      "vendor": "claude",
+      "label": "Pro",
+      "monthly": 20,
+      "annualMonthly": 17,
+      "source": "claude"
+    },
+    {
+      "id": "max",
+      "vendor": "claude",
+      "label": "Max",
+      "monthly": 100,
+      "aliases": [
+        "max5x",
+        "claude_max_5x",
+        "default_claude_max_5x"
+      ],
+      "note": "Formerly Max 5x",
+      "source": "claude"
+    },
+    {
+      "id": "ultra",
+      "vendor": "claude",
+      "label": "Ultra",
+      "monthly": 200,
+      "aliases": [
+        "max20x",
+        "claude_max_20x",
+        "default_claude_max_20x"
+      ],
+      "note": "Formerly Max 20x",
+      "source": "claude"
+    },
+    {
+      "id": "team",
+      "vendor": "claude",
+      "label": "Team Standard",
+      "monthly": 25,
+      "annualMonthly": 20,
+      "perSeat": true,
+      "source": "claude"
+    },
+    {
+      "id": "team-premium",
+      "vendor": "claude",
+      "label": "Team Premium",
+      "monthly": 125,
+      "annualMonthly": 100,
+      "perSeat": true,
+      "source": "claude"
+    },
+    {
+      "id": "enterprise",
+      "vendor": "claude",
+      "label": "Enterprise",
+      "monthly": null,
+      "annualMonthly": 20,
+      "perSeat": true,
+      "note": "Plus usage at API rates",
+      "source": "claude"
+    }
+  ]
+}

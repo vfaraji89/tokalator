@@ -1,7 +1,11 @@
 {
+  "modules": ["./panel.tsx"],
   "hooks": {
-    "SessionStart": [{"hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/bin/tokalator-generate\" --hook", "timeout": 30}]}],
-    "UserPromptSubmit": [{"hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/bin/tokalator-generate\" --hook", "timeout": 30}]}],
-    "Stop": [{"hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/bin/tokalator-generate\" --hook", "timeout": 30}]}]
+    "SessionStart": [
+      {"hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/bin/tokalator-generate\" --hook", "timeout": 30}]},
+      {"matcher": "startup|clear|compact", "hooks": [{"type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/bin/tokalator-route.mjs\" --hook", "timeout": 10}]}
+    ],
+    "PreToolUse": [{"matcher": "Agent", "hooks": [{"type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/bin/tokalator-route.mjs\" --hook", "timeout": 10}]}],
+    "SessionEnd": [{"hooks": [{"type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/mcp/tokalog.mjs\" sync --background"}]}]
   }
 }

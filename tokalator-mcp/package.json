@@ -1,26 +1,31 @@
 {
   "name": "tokalator-mcp",
-  "version": "4.2.0",
+  "version": "4.26.0",
   "description": "Tokalator MCP server — real Claude BPE token counting for Claude Code",
   "type": "module",
   "main": "build/index.js",
   "bin": {
-    "tokalator": "build/cli.js"
+    "tokalator": "build/cli.js",
+    "tokalog": "build/tokalog.js"
   },
   "scripts": {
     "build": "tsc",
     "dev": "tsc --watch",
     "sync": "node scripts/sync.mjs",
-    "prebuild": "node scripts/sync.mjs"
+    "prebuild": "node scripts/sync.mjs",
+    "test": "node --test test/ ../action/test/",
+    "bundle": "node scripts/bundle.mjs",
+    "bundle:action": "node scripts/bundle.mjs ../action/dist cli"
   },
   "dependencies": {
     "@anthropic-ai/tokenizer": "^0.0.4",
-    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@modelcontextprotocol/sdk": "^1.32.1",
     "js-tiktoken": "^1.0.21",
-    "zod": "^4.6.7"
+    "zod": "^4.6.5"
   },
   "devDependencies": {
     "@types/node": "^24.12.0",
+    "esbuild": "^0.28.2",
     "typescript": "^5.5.0"
   },
   "license": "AGPL-3.0-or-later",

@@ -3,6 +3,7 @@
  * No VS Code dependencies.
  */
 import { readFileSync } from 'fs';
+export const OUTPUT_RESERVATION = 4_000;
 export class BudgetEstimator {
     tokenizer;
     constructor(tokenizer) {
@@ -33,8 +34,7 @@ export class BudgetEstimator {
         const systemPrompt = 2_000;
         const instructionsCost = instructionFiles * 500;
         const conversationCost = chatTurns * 800;
-        const outputReservation = 4_000;
-        return systemPrompt + instructionsCost + conversationCost + outputReservation;
+        return systemPrompt + instructionsCost + conversationCost + OUTPUT_RESERVATION;
     }
     /**
      * Compute total budget usage and breakdown.
@@ -55,7 +55,7 @@ export class BudgetEstimator {
                 systemPrompt: 2_000,
                 instructions: instructionFiles * 500,
                 conversation: chatTurns * 800,
-                outputReservation: 4_000,
+                outputReservation: OUTPUT_RESERVATION,
             },
         };
     }

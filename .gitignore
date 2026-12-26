@@ -7,3 +7,6 @@ coverage/
 __pycache__/
 .DS_Store
 .env*
+!action/dist/
+!action/dist/node_modules/
+!claude-plugin/mcp/node_modules/

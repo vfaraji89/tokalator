@@ -1,0 +1,62 @@
+name: Tokalator report
+description: Claude Code usage and harness weight as a job summary, and optionally one PR comment.
+author: Vahid Ay (Faraji)
+branding:
+  icon: bar-chart-2
+  color: red
+
+inputs:
+  claude-dir:
+    description: Claude Code config directory holding projects/ (default $HOME/.claude)
+    required: false
+    default: ''
+  project:
+    description: Project directory the sessions ran in (default the workspace)
+    required: false
+    default: ''
+  days:
+    description: Days of sessions to include
+    required: false
+    default: '1'
+  comment:
+    description: Post or update one PR comment with the report
+    required: false
+    default: 'false'
+  monthly-summary:
+    description: Also add the month report (spend, cost per commit and PR, cache, waste, plan fit, next changes) to the job summary
+    required: false
+    default: 'false'
+  month-offset:
+    description: Month for the monthly summary, 0 the current one and 1 the previous one
+    required: false
+    default: '1'
+  github-token:
+    description: Token for the PR comment (needs pull-requests write)
+    required: false
+    default: ${{ github.token }}
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        INPUT_CLAUDE_DIR: ${{ inputs.claude-dir }}
+        INPUT_PROJECT: ${{ inputs.project }}
+        INPUT_DAYS: ${{ inputs.days }}
+        INPUT_MONTHLY: ${{ inputs.monthly-summary }}
+        INPUT_MONTH_OFFSET: ${{ inputs.month-offset }}
+        TOKALATOR_COMMENT: ${{ inputs.comment }}
+        GITHUB_TOKEN: ${{ inputs.github-token }}
+        NO_COLOR: '1'
+      run: |
+        export CLAUDE_CONFIG_DIR="${INPUT_CLAUDE_DIR:-$HOME/.claude}"
+        project="${INPUT_PROJECT:-$GITHUB_WORKSPACE}"
+        out="$RUNNER_TEMP/tokalator"
+        mkdir -p "$out"
+        node "$GITHUB_ACTION_PATH/dist/cli.mjs" usage --json --days "$INPUT_DAYS" --project "$project" > "$out/usage.json" || echo '{}' > "$out/usage.json"
+        node "$GITHUB_ACTION_PATH/dist/cli.mjs" harness --json --days "$INPUT_DAYS" --project "$project" > "$out/harness.json" || echo '{}' > "$out/harness.json"
+        node "$GITHUB_ACTION_PATH/summary.mjs" "$out/usage.json" "$out/harness.json"
+        if [ "$INPUT_MONTHLY" = "true" ]; then
+          node "$GITHUB_ACTION_PATH/dist/cli.mjs" report --month --offset "$INPUT_MONTH_OFFSET" --json --no-detect --project "$project" > "$out/report.json" || echo '{}' > "$out/report.json"
+          node "$GITHUB_ACTION_PATH/summary.mjs" --report "$out/report.json"
+        fi

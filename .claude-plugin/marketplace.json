@@ -1,0 +1,12 @@
+{
+  "name": "tokalator",
+  "description": "Context, cost and usage history for Claude Code.",
+  "owner": { "name": "Vahid Ay (Faraji)" },
+  "plugins": [
+    {
+      "name": "tokalator",
+      "source": "./claude-plugin",
+      "description": "Context, cost and harness weight for Claude Code: usage, harness and waste reports, a status line, and source-linked code maps."
+    }
+  ]
+}

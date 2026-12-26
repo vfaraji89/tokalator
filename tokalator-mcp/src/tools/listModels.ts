@@ -9,7 +9,6 @@ export function listModels(): string {
       `  ${m.id.padEnd(22)}`,
       `ctx: ${fmtK(m.contextWindow).padStart(4)}`,
       `out: ${fmtK(m.maxOutput).padStart(3)}`,
-      `rot: ${m.rotThreshold} turns`,
     ].join('  ')
   );
 

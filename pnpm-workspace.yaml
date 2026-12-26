@@ -1,0 +1,10 @@
+packages:
+  - tokalator-extension-vs
+  - tokalator-mcp
+
+sharedWorkspaceLockfile: false
+
+allowBuilds:
+  esbuild: true
+  '@vscode/vsce-sign': true
+  '@parcel/watcher': true

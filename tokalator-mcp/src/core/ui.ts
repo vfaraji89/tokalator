@@ -12,6 +12,12 @@ export const ui = {
   cyan: wrap('36'),
 };
 
+const AGENT_256: Record<string, number> = { 'claude-code': 173 };
+
+/** The agent's identity bead followed by a space; empty when colour is off. */
+export const agentBead = (agent: keyof typeof AGENT_256 | string): string =>
+  enabled && AGENT_256[agent] ? `\x1b[38;5;${AGENT_256[agent]}m●\x1b[0m ` : '';
+
 export function bar(fraction: number, width = 20): string {
   const filled = Math.round(Math.min(Math.max(fraction, 0), 1) * width);
   const tone = fraction >= 0.9 ? ui.red : fraction >= 0.75 ? ui.yellow : ui.green;

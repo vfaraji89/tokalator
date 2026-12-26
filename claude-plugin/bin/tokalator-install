@@ -23,8 +23,9 @@ for event, groups in list(hooks.items()):
             'tokalator-context.py' in h.get('command', '') or
             'tokalator-glossary/generate.py' in h.get('command', ''))]
     hooks[event] = [group for group in groups if group.get('hooks')]
-for event in ('SessionStart', 'UserPromptSubmit', 'Stop'):
-    hooks.setdefault(event, []).append({'hooks': [{'type': 'command', 'command': command, 'timeout': 30}]})
+    if not hooks[event]:
+        del hooks[event]
+hooks.setdefault('SessionStart', []).append({'hooks': [{'type': 'command', 'command': command, 'timeout': 30}]})
 settings_path.write_text(json.dumps(settings, indent=2) + '\n')
 commands = root / '.claude/commands'
 commands.mkdir(exist_ok=True)

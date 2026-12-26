@@ -1,23 +1,51 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-10-10T00:00:00Z",
+  "updatedAt": "2026-12-26T00:00:00Z",
   "source": "tokalator",
-  "defaultModelId": "claude-opus-5-5",
+  "defaultModelId": "claude-opus-5-6",
   "models": [
+    {
+      "id": "claude-fable-5-2",
+      "label": "Claude Fable 5.2",
+      "provider": "anthropic",
+      "contextWindow": 1000000,
+      "maxOutput": 128000,
+      "inputCostPerMTok": 8,
+      "outputCostPerMTok": 40,
+      "cachedInputCostPerMTok": 0.2,
+      "cacheWriteCostPerMTok": 10,
+      "fastMultiplier": 2,
+      "priceSource": "verified",
+      "verifiedAt": "2026-12-26",
+      "featured": true
+    },
+    {
+      "id": "claude-mythos-5-2",
+      "label": "Claude Mythos 5.2",
+      "provider": "anthropic",
+      "contextWindow": 1000000,
+      "maxOutput": 128000,
+      "inputCostPerMTok": 8,
+      "outputCostPerMTok": 40,
+      "cachedInputCostPerMTok": 0.2,
+      "cacheWriteCostPerMTok": 10,
+      "fastMultiplier": 2,
+      "priceSource": "verified",
+      "verifiedAt": "2026-12-26",
+      "notes": "Limited availability (Project Glasswing)."
+    },
     {
       "id": "claude-fable-5-1",
       "label": "Claude Fable 5.1",
       "provider": "anthropic",
       "contextWindow": 1000000,
       "maxOutput": 128000,
-      "rotThreshold": 52,
       "inputCostPerMTok": 10,
       "outputCostPerMTok": 50,
       "cachedInputCostPerMTok": 0.25,
       "cacheWriteCostPerMTok": 12.5,
       "priceSource": "verified",
-      "verifiedAt": "2026-10-10",
-      "featured": true
+      "verifiedAt": "2026-12-26"
     },
     {
       "id": "claude-mythos-5-1",
@@ -25,13 +53,12 @@
       "provider": "anthropic",
       "contextWindow": 1000000,
       "maxOutput": 128000,
-      "rotThreshold": 52,
       "inputCostPerMTok": 10,
       "outputCostPerMTok": 50,
       "cachedInputCostPerMTok": 0.25,
       "cacheWriteCostPerMTok": 12.5,
       "priceSource": "verified",
-      "verifiedAt": "2026-10-10",
+      "verifiedAt": "2026-12-26",
       "notes": "Limited availability (Project Glasswing)."
     },
     {
@@ -40,13 +67,12 @@
       "provider": "anthropic",
       "contextWindow": 1000000,
       "maxOutput": 128000,
-      "rotThreshold": 50,
       "inputCostPerMTok": 10,
       "outputCostPerMTok": 50,
-      "cachedInputCostPerMTok": 1.0,
+      "cachedInputCostPerMTok": 1,
       "cacheWriteCostPerMTok": 12.5,
       "priceSource": "verified",
-      "verifiedAt": "2026-10-10"
+      "verifiedAt": "2026-12-26"
     },
     {
       "id": "claude-mythos-5",
@@ -54,14 +80,28 @@
       "provider": "anthropic",
       "contextWindow": 1000000,
       "maxOutput": 128000,
-      "rotThreshold": 50,
       "inputCostPerMTok": 10,
       "outputCostPerMTok": 50,
-      "cachedInputCostPerMTok": 1.0,
+      "cachedInputCostPerMTok": 1,
       "cacheWriteCostPerMTok": 12.5,
       "priceSource": "verified",
-      "verifiedAt": "2026-10-10",
+      "verifiedAt": "2026-12-26",
       "notes": "Limited availability (Project Glasswing)."
+    },
+    {
+      "id": "claude-opus-5-6",
+      "label": "Claude Opus 5.6",
+      "provider": "anthropic",
+      "contextWindow": 1000000,
+      "maxOutput": 128000,
+      "inputCostPerMTok": 4,
+      "outputCostPerMTok": 20,
+      "cachedInputCostPerMTok": 0.2,
+      "cacheWriteCostPerMTok": 5,
+      "fastMultiplier": 2,
+      "priceSource": "verified",
+      "verifiedAt": "2026-12-26",
+      "featured": true
     },
     {
       "id": "claude-opus-5-5",
@@ -69,14 +109,13 @@
       "provider": "anthropic",
       "contextWindow": 1000000,
       "maxOutput": 128000,
-      "rotThreshold": 50,
       "inputCostPerMTok": 4,
       "outputCostPerMTok": 20,
       "cachedInputCostPerMTok": 0.2,
       "cacheWriteCostPerMTok": 5,
+      "fastMultiplier": 2,
       "priceSource": "verified",
-      "verifiedAt": "2026-10-10",
-      "featured": true
+      "verifiedAt": "2026-12-26"
     },
     {
       "id": "claude-opus-5",
@@ -84,13 +123,13 @@
       "provider": "anthropic",
       "contextWindow": 1000000,
       "maxOutput": 128000,
-      "rotThreshold": 48,
       "inputCostPerMTok": 5,
       "outputCostPerMTok": 25,
       "cachedInputCostPerMTok": 0.5,
       "cacheWriteCostPerMTok": 6.25,
+      "fastMultiplier": 2,
       "priceSource": "verified",
-      "verifiedAt": "2026-10-10",
+      "verifiedAt": "2026-12-26",
       "featured": true
     },
     {
@@ -99,13 +138,13 @@
       "provider": "anthropic",
       "contextWindow": 1000000,
       "maxOutput": 128000,
-      "rotThreshold": 45,
       "inputCostPerMTok": 5,
       "outputCostPerMTok": 25,
       "cachedInputCostPerMTok": 0.5,
       "cacheWriteCostPerMTok": 6.25,
+      "fastMultiplier": 2,
       "priceSource": "verified",
-      "verifiedAt": "2026-10-10"
+      "verifiedAt": "2026-12-26"
     },
     {
       "id": "claude-opus-4.7",
@@ -113,13 +152,12 @@
       "provider": "anthropic",
       "contextWindow": 1000000,
       "maxOutput": 128000,
-      "rotThreshold": 43,
       "inputCostPerMTok": 5,
       "outputCostPerMTok": 25,
       "cachedInputCostPerMTok": 0.5,
       "cacheWriteCostPerMTok": 6.25,
       "priceSource": "verified",
-      "verifiedAt": "2026-10-10"
+      "verifiedAt": "2026-12-26"
     },
     {
       "id": "claude-opus-4.6",
@@ -127,13 +165,12 @@
       "provider": "anthropic",
       "contextWindow": 1000000,
       "maxOutput": 128000,
-      "rotThreshold": 42,
       "inputCostPerMTok": 5,
       "outputCostPerMTok": 25,
       "cachedInputCostPerMTok": 0.5,
       "cacheWriteCostPerMTok": 6.25,
       "priceSource": "verified",
-      "verifiedAt": "2026-10-10"
+      "verifiedAt": "2026-12-26"
     },
     {
       "id": "claude-opus-4.5",
@@ -141,13 +178,26 @@
       "provider": "anthropic",
       "contextWindow": 200000,
       "maxOutput": 64000,
-      "rotThreshold": 40,
       "inputCostPerMTok": 5,
       "outputCostPerMTok": 25,
       "cachedInputCostPerMTok": 0.5,
       "cacheWriteCostPerMTok": 6.25,
       "priceSource": "verified",
-      "verifiedAt": "2026-10-10"
+      "verifiedAt": "2026-12-26"
+    },
+    {
+      "id": "claude-sonnet-5-6",
+      "label": "Claude Sonnet 5.6",
+      "provider": "anthropic",
+      "contextWindow": 1000000,
+      "maxOutput": 128000,
+      "inputCostPerMTok": 2,
+      "outputCostPerMTok": 10,
+      "cachedInputCostPerMTok": 0.1,
+      "cacheWriteCostPerMTok": 2.5,
+      "priceSource": "verified",
+      "verifiedAt": "2026-12-26",
+      "featured": true
     },
     {
       "id": "claude-sonnet-5-5",
@@ -155,14 +205,12 @@
       "provider": "anthropic",
       "contextWindow": 1000000,
       "maxOutput": 128000,
-      "rotThreshold": 38,
       "inputCostPerMTok": 2,
       "outputCostPerMTok": 10,
       "cachedInputCostPerMTok": 0.1,
       "cacheWriteCostPerMTok": 2.5,
       "priceSource": "verified",
-      "verifiedAt": "2026-10-10",
-      "featured": true
+      "verifiedAt": "2026-12-26"
     },
     {
       "id": "claude-sonnet-5",
@@ -170,13 +218,12 @@
       "provider": "anthropic",
       "contextWindow": 1000000,
       "maxOutput": 128000,
-      "rotThreshold": 35,
       "inputCostPerMTok": 2,
       "outputCostPerMTok": 10,
       "cachedInputCostPerMTok": 0.2,
       "cacheWriteCostPerMTok": 2.5,
       "priceSource": "verified",
-      "verifiedAt": "2026-10-10"
+      "verifiedAt": "2026-12-26"
     },
     {
       "id": "claude-sonnet-4.6",
@@ -184,13 +231,25 @@
       "provider": "anthropic",
       "contextWindow": 1000000,
       "maxOutput": 128000,
-      "rotThreshold": 30,
       "inputCostPerMTok": 3,
       "outputCostPerMTok": 15,
       "cachedInputCostPerMTok": 0.3,
       "cacheWriteCostPerMTok": 3.75,
       "priceSource": "verified",
-      "verifiedAt": "2026-10-10"
+      "verifiedAt": "2026-12-26"
+    },
+    {
+      "id": "claude-sonnet-4.5",
+      "label": "Claude Sonnet 4.5",
+      "provider": "anthropic",
+      "contextWindow": 200000,
+      "maxOutput": 64000,
+      "inputCostPerMTok": 3,
+      "outputCostPerMTok": 15,
+      "cachedInputCostPerMTok": 0.3,
+      "cacheWriteCostPerMTok": 3.75,
+      "priceSource": "verified",
+      "verifiedAt": "2026-12-26"
     },
     {
       "id": "claude-haiku-5-5",
@@ -198,7 +257,6 @@
       "provider": "anthropic",
       "contextWindow": 1000000,
       "maxOutput": 128000,
-      "rotThreshold": 30,
       "inputCostPerMTok": 0.1,
       "outputCostPerMTok": 0.5,
       "cachedInputCostPerMTok": 0.01,
@@ -209,7 +267,7 @@
         "outputMultiplier": 5
       },
       "priceSource": "verified",
-      "verifiedAt": "2026-10-10",
+      "verifiedAt": "2026-12-26",
       "featured": true
     },
     {
@@ -218,41 +276,56 @@
       "provider": "anthropic",
       "contextWindow": 200000,
       "maxOutput": 64000,
-      "rotThreshold": 25,
       "inputCostPerMTok": 1,
       "outputCostPerMTok": 5,
       "cachedInputCostPerMTok": 0.1,
       "cacheWriteCostPerMTok": 1.25,
       "priceSource": "verified",
-      "verifiedAt": "2026-10-10"
+      "verifiedAt": "2026-12-26"
     },
     {
-      "id": "gpt-6-astra",
-      "label": "GPT-6 Astra",
+      "id": "gpt-6.3-astra",
+      "label": "GPT-6.3 Astra",
       "provider": "openai",
       "contextWindow": 1050000,
       "maxOutput": 128000,
-      "rotThreshold": 45,
-      "inputCostPerMTok": 10,
-      "outputCostPerMTok": 50,
-      "cachedInputCostPerMTok": 1.0,
-      "cacheWriteCostPerMTok": 12.5,
+      "inputCostPerMTok": 8,
+      "outputCostPerMTok": 40,
+      "cachedInputCostPerMTok": 0.4,
+      "cacheWriteCostPerMTok": 10,
       "longContext": {
         "threshold": 272000,
         "inputMultiplier": 2,
         "outputMultiplier": 1.5
       },
       "priceSource": "verified",
-      "verifiedAt": "2026-10-10",
+      "verifiedAt": "2026-12-26",
       "featured": true
     },
     {
-      "id": "gpt-6.1-sol",
-      "label": "GPT-6.1 Sol",
+      "id": "gpt-6.2-astra",
+      "label": "GPT-6.2 Astra",
       "provider": "openai",
       "contextWindow": 1050000,
       "maxOutput": 128000,
-      "rotThreshold": 40,
+      "inputCostPerMTok": 8,
+      "outputCostPerMTok": 40,
+      "cachedInputCostPerMTok": 0.4,
+      "cacheWriteCostPerMTok": 10,
+      "longContext": {
+        "threshold": 272000,
+        "inputMultiplier": 2,
+        "outputMultiplier": 1.5
+      },
+      "priceSource": "verified",
+      "verifiedAt": "2026-12-26"
+    },
+    {
+      "id": "gpt-6.2-sol",
+      "label": "GPT-6.2 Sol",
+      "provider": "openai",
+      "contextWindow": 1050000,
+      "maxOutput": 128000,
       "inputCostPerMTok": 2,
       "outputCostPerMTok": 10,
       "cachedInputCostPerMTok": 0.1,
@@ -263,8 +336,62 @@
         "outputMultiplier": 1.5
       },
       "priceSource": "verified",
-      "verifiedAt": "2026-10-10",
+      "verifiedAt": "2026-12-26",
       "featured": true
+    },
+    {
+      "id": "gpt-6-astra",
+      "label": "GPT-6 Astra",
+      "provider": "openai",
+      "contextWindow": 1050000,
+      "maxOutput": 128000,
+      "inputCostPerMTok": 10,
+      "outputCostPerMTok": 50,
+      "cachedInputCostPerMTok": 1,
+      "cacheWriteCostPerMTok": 12.5,
+      "longContext": {
+        "threshold": 272000,
+        "inputMultiplier": 2,
+        "outputMultiplier": 1.5
+      },
+      "priceSource": "verified",
+      "verifiedAt": "2026-12-26"
+    },
+    {
+      "id": "gpt-6.1-sol",
+      "label": "GPT-6.1 Sol",
+      "provider": "openai",
+      "contextWindow": 1050000,
+      "maxOutput": 128000,
+      "inputCostPerMTok": 2,
+      "outputCostPerMTok": 10,
+      "cachedInputCostPerMTok": 0.1,
+      "cacheWriteCostPerMTok": 2.5,
+      "longContext": {
+        "threshold": 272000,
+        "inputMultiplier": 2,
+        "outputMultiplier": 1.5
+      },
+      "priceSource": "verified",
+      "verifiedAt": "2026-12-26"
+    },
+    {
+      "id": "gpt-6.1-terra",
+      "label": "GPT-6.1 Terra",
+      "provider": "openai",
+      "contextWindow": 1050000,
+      "maxOutput": 128000,
+      "inputCostPerMTok": 1,
+      "outputCostPerMTok": 5,
+      "cachedInputCostPerMTok": 0.05,
+      "cacheWriteCostPerMTok": 1.25,
+      "longContext": {
+        "threshold": 272000,
+        "inputMultiplier": 2,
+        "outputMultiplier": 1.5
+      },
+      "priceSource": "verified",
+      "verifiedAt": "2026-12-26"
     },
     {
       "id": "gpt-6-luna",
@@ -272,7 +399,6 @@
       "provider": "openai",
       "contextWindow": 1050000,
       "maxOutput": 128000,
-      "rotThreshold": 30,
       "inputCostPerMTok": 0.1,
       "outputCostPerMTok": 0.5,
       "cachedInputCostPerMTok": 0.01,
@@ -283,7 +409,25 @@
         "outputMultiplier": 1.5
       },
       "priceSource": "verified",
-      "verifiedAt": "2026-10-10"
+      "verifiedAt": "2026-12-26"
+    },
+    {
+      "id": "gpt-6-sol",
+      "label": "GPT-6 Sol",
+      "provider": "openai",
+      "contextWindow": 1050000,
+      "maxOutput": 128000,
+      "inputCostPerMTok": 2,
+      "outputCostPerMTok": 10,
+      "cachedInputCostPerMTok": 0.2,
+      "cacheWriteCostPerMTok": 2.5,
+      "longContext": {
+        "threshold": 272000,
+        "inputMultiplier": 2,
+        "outputMultiplier": 1.5
+      },
+      "priceSource": "verified",
+      "verifiedAt": "2026-12-26"
     },
     {
       "id": "gpt-5.6-sol",
@@ -291,7 +435,6 @@
       "provider": "openai",
       "contextWindow": 1050000,
       "maxOutput": 128000,
-      "rotThreshold": 40,
       "inputCostPerMTok": 4,
       "outputCostPerMTok": 20,
       "cachedInputCostPerMTok": 0.4,
@@ -302,7 +445,18 @@
         "outputMultiplier": 1.5
       },
       "priceSource": "verified",
-      "verifiedAt": "2026-10-10"
+      "verifiedAt": "2026-12-26",
+      "notes": "The promotional rate of $4 / $20 per MTok ended on 2026-11-30.",
+      "priceChanges": [
+        {
+          "effectiveFrom": "2026-12-01",
+          "input": 5,
+          "output": 30,
+          "cacheRead": 0.5,
+          "cacheWrite": 6.25,
+          "source": "https://developers.openai.com/api/docs/pricing"
+        }
+      ]
     },
     {
       "id": "gpt-5.6-terra",
@@ -310,7 +464,6 @@
       "provider": "openai",
       "contextWindow": 1050000,
       "maxOutput": 128000,
-      "rotThreshold": 45,
       "inputCostPerMTok": 2,
       "outputCostPerMTok": 12,
       "cachedInputCostPerMTok": 0.2,
@@ -321,7 +474,7 @@
         "outputMultiplier": 1.5
       },
       "priceSource": "verified",
-      "verifiedAt": "2026-10-10"
+      "verifiedAt": "2026-12-26"
     },
     {
       "id": "gpt-5.6-luna",
@@ -329,7 +482,6 @@
       "provider": "openai",
       "contextWindow": 1050000,
       "maxOutput": 128000,
-      "rotThreshold": 35,
       "inputCostPerMTok": 0.2,
       "outputCostPerMTok": 1.2,
       "cachedInputCostPerMTok": 0.02,
@@ -340,7 +492,7 @@
         "outputMultiplier": 1.5
       },
       "priceSource": "verified",
-      "verifiedAt": "2026-10-10"
+      "verifiedAt": "2026-12-26"
     },
     {
       "id": "gpt-5.5",
@@ -348,7 +500,6 @@
       "provider": "openai",
       "contextWindow": 1050000,
       "maxOutput": 128000,
-      "rotThreshold": 40,
       "inputCostPerMTok": 5,
       "outputCostPerMTok": 30,
       "cachedInputCostPerMTok": 0.5,
@@ -358,7 +509,7 @@
         "outputMultiplier": 1.5
       },
       "priceSource": "verified",
-      "verifiedAt": "2026-10-10",
+      "verifiedAt": "2026-12-26",
       "featured": true
     },
     {
@@ -367,7 +518,6 @@
       "provider": "openai",
       "contextWindow": 1050000,
       "maxOutput": 128000,
-      "rotThreshold": 35,
       "inputCostPerMTok": 2.5,
       "outputCostPerMTok": 15,
       "cachedInputCostPerMTok": 0.25,
@@ -377,7 +527,7 @@
         "outputMultiplier": 1.5
       },
       "priceSource": "verified",
-      "verifiedAt": "2026-10-10"
+      "verifiedAt": "2026-12-26"
     },
     {
       "id": "gpt-5.4-mini",
@@ -385,12 +535,11 @@
       "provider": "openai",
       "contextWindow": 400000,
       "maxOutput": 128000,
-      "rotThreshold": 30,
       "inputCostPerMTok": 0.75,
       "outputCostPerMTok": 4.5,
       "cachedInputCostPerMTok": 0.075,
       "priceSource": "verified",
-      "verifiedAt": "2026-10-10"
+      "verifiedAt": "2026-12-26"
     },
     {
       "id": "gpt-5.4-nano",
@@ -398,12 +547,11 @@
       "provider": "openai",
       "contextWindow": 400000,
       "maxOutput": 128000,
-      "rotThreshold": 25,
       "inputCostPerMTok": 0.2,
       "outputCostPerMTok": 1.25,
       "cachedInputCostPerMTok": 0.02,
       "priceSource": "verified",
-      "verifiedAt": "2026-10-10"
+      "verifiedAt": "2026-12-26"
     },
     {
       "id": "gpt-5.3-codex",
@@ -411,12 +559,147 @@
       "provider": "openai",
       "contextWindow": 400000,
       "maxOutput": 128000,
-      "rotThreshold": 35,
       "inputCostPerMTok": 1.75,
       "outputCostPerMTok": 14,
       "cachedInputCostPerMTok": 0.175,
       "priceSource": "verified",
-      "verifiedAt": "2026-10-10"
+      "verifiedAt": "2026-12-26",
+      "notes": "Deprecated."
+    },
+    {
+      "id": "gemini-4-carbon",
+      "label": "Gemini 4 Carbon",
+      "provider": "google",
+      "contextWindow": 1048576,
+      "maxOutput": 65536,
+      "inputCostPerMTok": 2,
+      "outputCostPerMTok": 10,
+      "cachedInputCostPerMTok": 0.1,
+      "priceSource": "verified",
+      "verifiedAt": "2026-12-26",
+      "featured": true,
+      "notes": "Cache writes cost 1.25x input from 2027-01-12.",
+      "priceChanges": [
+        {
+          "effectiveFrom": "2026-12-01",
+          "input": 4,
+          "output": 20,
+          "cacheRead": 0.2,
+          "source": "https://aistudio.google.com/docs/pricing"
+        },
+        {
+          "effectiveFrom": "2027-01-12",
+          "input": 4,
+          "output": 20,
+          "cacheRead": 0.2,
+          "cacheWrite": 5.0,
+          "source": "https://aistudio.google.com/docs/pricing",
+          "note": "Cache writes are billed at 1.25x input from this date."
+        }
+      ]
+    },
+    {
+      "id": "gemini-4-argon",
+      "label": "Gemini 4 Argon",
+      "provider": "google",
+      "contextWindow": 1048576,
+      "maxOutput": 65536,
+      "inputCostPerMTok": 2,
+      "outputCostPerMTok": 10,
+      "cachedInputCostPerMTok": 0.1,
+      "priceSource": "verified",
+      "verifiedAt": "2026-12-26",
+      "notes": "Deprecated. Requests route to gemini-4-carbon from 2026-12-15, at its rates.",
+      "priceChanges": [
+        {
+          "effectiveFrom": "2026-12-01",
+          "input": 4,
+          "output": 20,
+          "cacheRead": 0.2,
+          "source": "https://aistudio.google.com/docs/pricing"
+        },
+        {
+          "effectiveFrom": "2027-01-12",
+          "input": 4,
+          "output": 20,
+          "cacheRead": 0.2,
+          "cacheWrite": 5.0,
+          "source": "https://aistudio.google.com/docs/pricing",
+          "note": "Cache writes are billed at 1.25x input from this date."
+        }
+      ]
+    },
+    {
+      "id": "gemini-4-neon",
+      "label": "Gemini 4 Neon",
+      "provider": "google",
+      "contextWindow": 1048576,
+      "maxOutput": 65536,
+      "inputCostPerMTok": 3,
+      "outputCostPerMTok": 15,
+      "cachedInputCostPerMTok": 0.15,
+      "priceSource": "verified",
+      "verifiedAt": "2026-12-26",
+      "priceChanges": [
+        {
+          "effectiveFrom": "2027-01-12",
+          "input": 3,
+          "output": 15,
+          "cacheRead": 0.15,
+          "cacheWrite": 3.75,
+          "source": "https://aistudio.google.com/docs/pricing",
+          "note": "Cache writes are billed at 1.25x input from this date."
+        }
+      ],
+      "notes": "Cache writes cost 1.25x input from 2027-01-12."
+    },
+    {
+      "id": "gemini-helium",
+      "label": "Gemini Helium",
+      "provider": "google",
+      "contextWindow": 1048576,
+      "maxOutput": 65536,
+      "inputCostPerMTok": 1.5,
+      "outputCostPerMTok": 7.5,
+      "cachedInputCostPerMTok": 0.075,
+      "priceSource": "verified",
+      "verifiedAt": "2026-12-26",
+      "notes": "Cache writes cost 1.25x input from 2027-01-12.",
+      "priceChanges": [
+        {
+          "effectiveFrom": "2027-01-12",
+          "input": 1.5,
+          "output": 7.5,
+          "cacheRead": 0.075,
+          "cacheWrite": 1.875,
+          "source": "https://aistudio.google.com/docs/pricing",
+          "note": "Cache writes are billed at 1.25x input from this date."
+        }
+      ]
+    },
+    {
+      "id": "gemini-4-hydrogen",
+      "label": "Gemini 4 Hydrogen",
+      "provider": "google",
+      "contextWindow": 1048576,
+      "maxOutput": 65536,
+      "inputCostPerMTok": 1.5,
+      "outputCostPerMTok": 7.5,
+      "cachedInputCostPerMTok": 0.075,
+      "priceSource": "verified",
+      "verifiedAt": "2026-12-26",
+      "priceChanges": [
+        {
+          "effectiveFrom": "2027-01-12",
+          "input": 1.5,
+          "output": 7.5,
+          "cacheRead": 0.075,
+          "cacheWrite": 1.875,
+          "source": "https://aistudio.google.com/docs/pricing",
+          "note": "Cache writes are billed at 1.25x input from this date."
+        }
+      ],
+      "notes": "Cache writes cost 1.25x input from 2027-01-12."
     },
     {
       "id": "gemini-3.8-flash",
@@ -424,14 +707,22 @@
       "provider": "google",
       "contextWindow": 1048576,
       "maxOutput": 65536,
-      "rotThreshold": 32,
       "inputCostPerMTok": 0.75,
       "outputCostPerMTok": 3.75,
       "cachedInputCostPerMTok": 0.075,
       "priceSource": "verified",
-      "verifiedAt": "2026-10-10",
+      "verifiedAt": "2026-12-26",
       "featured": true,
-      "notes": "Promotional rate through 2026-12-31; $1.50 input / $7.50 output per MTok from 2027-01-01."
+      "notes": "Promotional rate through 2026-12-31; $1.50 input / $7.50 output per MTok from 2027-01-01.",
+      "priceChanges": [
+        {
+          "effectiveFrom": "2027-01-01",
+          "input": 1.5,
+          "output": 7.5,
+          "cacheRead": 0.15,
+          "source": "https://aistudio.google.com/docs/pricing"
+        }
+      ]
     },
     {
       "id": "gemini-3.6-flash",
@@ -439,26 +730,21 @@
       "provider": "google",
       "contextWindow": 1048576,
       "maxOutput": 65536,
-      "rotThreshold": 30,
       "inputCostPerMTok": 0.75,
       "outputCostPerMTok": 3.75,
       "cachedInputCostPerMTok": 0.075,
       "priceSource": "verified",
-      "verifiedAt": "2026-10-10",
-      "notes": "Promotional rate through 2026-12-31; $1.50 input / $7.50 output per MTok from 2027-01-01."
-    },
-    {
-      "id": "gemini-3.5-flash",
-      "label": "Gemini 3.5 Flash",
-      "provider": "google",
-      "contextWindow": 1048576,
-      "maxOutput": 65536,
-      "rotThreshold": 30,
-      "inputCostPerMTok": 1.5,
-      "outputCostPerMTok": 9,
-      "cachedInputCostPerMTok": 0.15,
-      "priceSource": "verified",
-      "verifiedAt": "2026-10-10"
+      "verifiedAt": "2026-12-26",
+      "notes": "Promotional rate through 2026-12-31; $1.50 input / $7.50 output per MTok from 2027-01-01.",
+      "priceChanges": [
+        {
+          "effectiveFrom": "2027-01-01",
+          "input": 1.5,
+          "output": 7.5,
+          "cacheRead": 0.15,
+          "source": "https://aistudio.google.com/docs/pricing"
+        }
+      ]
     },
     {
       "id": "gemini-3.1-pro-preview",
@@ -466,7 +752,6 @@
       "provider": "google",
       "contextWindow": 1048576,
       "maxOutput": 65536,
-      "rotThreshold": 32,
       "inputCostPerMTok": 2,
       "outputCostPerMTok": 12,
       "cachedInputCostPerMTok": 0.2,
@@ -476,8 +761,7 @@
         "outputMultiplier": 1.5
       },
       "priceSource": "verified",
-      "verifiedAt": "2026-10-10",
-      "featured": true
+      "verifiedAt": "2026-12-26"
     },
     {
       "id": "gemini-3-flash-preview",
@@ -485,12 +769,11 @@
       "provider": "google",
       "contextWindow": 1048576,
       "maxOutput": 65536,
-      "rotThreshold": 28,
       "inputCostPerMTok": 0.5,
       "outputCostPerMTok": 3,
       "cachedInputCostPerMTok": 0.05,
       "priceSource": "verified",
-      "verifiedAt": "2026-10-10"
+      "verifiedAt": "2026-12-26"
     },
     {
       "id": "gemini-2.5-pro",
@@ -498,7 +781,6 @@
       "provider": "google",
       "contextWindow": 1048576,
       "maxOutput": 65536,
-      "rotThreshold": 30,
       "inputCostPerMTok": 1.25,
       "outputCostPerMTok": 10,
       "cachedInputCostPerMTok": 0.125,
@@ -508,7 +790,28 @@
         "outputMultiplier": 1.5
       },
       "priceSource": "verified",
-      "verifiedAt": "2026-10-10"
+      "verifiedAt": "2026-12-26",
+      "notes": "Deprecated. Requests route to gemini-3.8-flash from 2026-12-01.",
+      "priceChanges": [
+        {
+          "effectiveFrom": "2026-12-01",
+          "input": 0.75,
+          "output": 3.75,
+          "cacheRead": 0.075,
+          "longContext": null,
+          "source": "https://aistudio.google.com/docs/pricing",
+          "note": "Requests route to gemini-3.8-flash and are billed at its rates."
+        },
+        {
+          "effectiveFrom": "2027-01-01",
+          "input": 1.5,
+          "output": 7.5,
+          "cacheRead": 0.15,
+          "longContext": null,
+          "source": "https://aistudio.google.com/docs/pricing",
+          "note": "Gemini 3.8 Flash rates from 2027-01-01."
+        }
+      ]
     }
   ]
 }
