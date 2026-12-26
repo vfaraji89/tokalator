@@ -31,7 +31,7 @@ after(() => child.kill());
 test('tools/list is the 11 documented tools, each with an object schema', async () => {
   const { tools } = (await rpc('tools/list', {})).result;
   assert.deepEqual(tools.map(t => t.name).sort(), [...TOOLS].sort());
-  for (const t of tools) { assert.equal(t.inputSchema.type, 'object'); assert.ok(t.description.length > 20); }
+  for (const t of tools) { assert.equal(t.inputSchema.type, 'object'); assert.ok(t.description.length > 20); assert.ok(t.title); assert.equal(t.annotations.readOnlyHint, true); assert.equal(t.annotations.destructiveHint, false); }
   const required = Object.fromEntries(tools.map(t => [t.name, t.inputSchema.required ?? []]));
   assert.deepEqual(required.estimate_budget, ['files']);
   assert.deepEqual(required.preview_turn, ['current_tokens']);

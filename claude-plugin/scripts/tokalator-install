@@ -11,7 +11,7 @@ args = parser.parse_args()
 root = Path(args.root).resolve()
 plugin = Path(__file__).resolve().parents[1]
 (root / 'scripts').mkdir(exist_ok=True)
-shutil.copyfile(plugin / 'bin/tokalator-generate', root / 'scripts/tokalator-context.py')
+shutil.copyfile(plugin / 'scripts/tokalator-generate', root / 'scripts/tokalator-context.py')
 settings_path = root / '.claude/settings.json'
 settings_path.parent.mkdir(parents=True, exist_ok=True)
 settings = json.loads(settings_path.read_text()) if settings_path.exists() else {}
@@ -31,7 +31,7 @@ commands = root / '.claude/commands'
 commands.mkdir(exist_ok=True)
 for name in ('code-review', 'refresh-context'):
     source = (plugin / 'commands' / f'{name}.md').read_text()
-    source = source.replace('"${CLAUDE_PLUGIN_ROOT}/bin/tokalator-generate"', '"${CLAUDE_PROJECT_DIR}/scripts/tokalator-context.py"')
+    source = source.replace('"${CLAUDE_PLUGIN_ROOT}/scripts/tokalator-generate"', '"${CLAUDE_PROJECT_DIR}/scripts/tokalator-context.py"')
     destination = commands / f'{name}.md'
     if destination.exists() and '<!-- tokalator-managed -->' not in destination.read_text():
         print(f'Preserving existing command: {destination}')

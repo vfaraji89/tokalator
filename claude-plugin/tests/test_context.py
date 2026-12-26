@@ -6,7 +6,7 @@ import sys
 import tempfile
 import unittest
 
-GENERATOR = Path(__file__).resolve().parents[1] / 'bin/tokalator-generate'
+GENERATOR = Path(__file__).resolve().parents[1] / 'scripts/tokalator-generate'
 INSTALLER = GENERATOR.with_name('tokalator-install')
 
 class ContextTests(unittest.TestCase):

@@ -23,6 +23,14 @@ class Package(unittest.TestCase):
         for f in (PLUGIN / 'commands').glob('*.md'):
             self.assertNotRegex(f.read_text(), r'\$CLAUDE_', f.name)
 
+    def test_command_descriptions_are_plain_yaml(self):
+        for f in (PLUGIN / 'commands').glob('*.md'):
+            description = re.search(r'^description: (.+)$', f.read_text(), re.M)[1]
+            self.assertNotRegex(description, r': |^["\'\[{&*!|>%@`]| #', f.name)
+
+    def test_no_top_level_bin(self):
+        self.assertFalse((PLUGIN / 'bin').exists())
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -6,7 +6,7 @@ import subprocess
 import tempfile
 import unittest
 
-SCRIPT = Path(__file__).parents[1] / 'bin/tokalator-route.mjs'
+SCRIPT = Path(__file__).parents[1] / 'scripts/tokalator-route.mjs'
 
 
 class Route(unittest.TestCase):

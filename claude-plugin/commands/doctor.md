@@ -1,5 +1,5 @@
 ---
-description: One screen: harness weight, top suggestions, session waste, unpriced models and log health
+description: Harness weight, top suggestions, session waste, unpriced models and log health on one screen
 ---
 
 Run `node "${CLAUDE_PLUGIN_ROOT}/mcp/cli.mjs" doctor` from the current working directory.
