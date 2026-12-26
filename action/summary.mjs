@@ -10,7 +10,7 @@ const bar = (f, w = 10) => {
   const n = Math.round(Math.min(Math.max(f, 0), 1) * w);
   return '`' + '█'.repeat(n) + '░'.repeat(w - n) + '`';
 };
-const cell = s => String(s).replace(/\|/g, '\\|').replace(/\n/g, ' ');
+const cell = s => String(s).replace(/[\\|]/g, '\\$&').replace(/\n/g, ' ');
 const tokens = t => t.inputTokens + t.outputTokens + t.cacheReadTokens + t.cacheWriteTokens;
 const short = name => (/[\\/]/.test(name) ? name.split(/[\\/]/).filter(Boolean).slice(-2).join('/') : name);
 

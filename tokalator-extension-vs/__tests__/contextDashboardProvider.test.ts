@@ -249,7 +249,7 @@ describe('ContextDashboardProvider', () => {
     });
 
     test('the inline dashboard script is valid JavaScript', () => {
-      const scripts = [...mockView.webview.html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]);
+      const scripts = [...mockView.webview.html.matchAll(/<script[^>]*>([\s\S]*?)<\/script[^>]*>/gi)].map(m => m[1]);
       expect(scripts.length).toBeGreaterThan(0);
       for (const code of scripts) expect(() => new Function(code)).not.toThrow();
     });
@@ -262,7 +262,7 @@ describe('ContextDashboardProvider', () => {
     });
 
     test('token formatting handles M and K', () => {
-      const scripts = [...mockView.webview.html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]).join('\n');
+      const scripts = [...mockView.webview.html.matchAll(/<script[^>]*>([\s\S]*?)<\/script[^>]*>/gi)].map(m => m[1]).join('\n');
       const tok = new Function(scripts.match(/function tok\(n\) \{[^\n]*\}/)![0] + '; return tok;')();
       expect(tok(1_250_000)).toBe('1.3M');
       expect(tok(1_000_000)).toBe('1M');
@@ -276,7 +276,7 @@ describe('ContextDashboardProvider', () => {
 
     test('coach chips and the update frame escape every value and never wrap the command', () => {
       const html = mockView.webview.html;
-      const script = [...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]).join('\n');
+      const script = [...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script[^>]*>/gi)].map(m => m[1]).join('\n');
       const fn = (name: string) => script.match(new RegExp(`    function ${name}\\([^)]*\\) \\{[^\\n]*\\}(?=\\n)|    function ${name}\\([^)]*\\) \\{\\n[\\s\\S]*?\\n    \\}\\n`))![0];
       const api = new Function(['esc', 'tok', 'bead', 'tick', 'cmdChip', 'evText', 'tags', 'times', 'reasonText', 'updateFrame'].map(fn).join('\n') + '; var prefs = {}; return { cmdChip: cmdChip, updateFrame: updateFrame, evText: evText };')();
       const chip = api.cmdChip('/mcp disable <img src=x onerror=alert(1)>', 'coachCopy', { id: '"x' });
@@ -287,7 +287,7 @@ describe('ContextDashboardProvider', () => {
         removed: [{ name: '/vim<i>', removedIn: '2.1.2', uses: 2, gone: false }],
         items: [{ title: '<script>x</script>', text: '"quoted"', reason: { kind: 'mcp', name: '<svg>', count: 3 } }],
       });
-      expect(frame).not.toMatch(/<script>|<svg>|2\.1\.3<b>|\/vim<i>/);
+      expect(frame).not.toMatch(/<script|<svg>|2\.1\.3<b>|\/vim<i>/i);
       expect(frame).toContain('/vim&lt;i&gt; goes away in 2.1.2');
       expect(frame).toContain('+4 more in the changelog');
       expect(frame).toContain(' open data-fold="update:2.1.3&lt;b&gt;"');

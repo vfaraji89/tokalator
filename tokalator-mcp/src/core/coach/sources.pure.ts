@@ -108,12 +108,20 @@ function cells(row: string): string[] {
   return row.trim().replace(/^\|/, '').replace(/\|$/, '').split(/(?<!\\)\|/).map(c => c.trim().replace(/\\\|/g, '|'));
 }
 
+function stripTags(text: string): string {
+  let before: string;
+  do {
+    before = text;
+    text = text.replace(/<[^>]+>/g, '');
+  } while (text !== before);
+  return text;
+}
+
 function plain(md: string): string {
-  return md
+  return stripTags(md
     .replace(/\*\*\[([^\]]*)\]\([^)]*\)\.?\*\*\.?\s*/g, '')
     .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
-    .replace(/\*\*([^*]*)\*\*/g, '$1')
-    .replace(/<[^>]+>/g, '')
+    .replace(/\*\*([^*]*)\*\*/g, '$1'))
     .replace(/\s+/g, ' ')
     .trim();
 }

@@ -49,6 +49,7 @@ test('never prints absolute paths', () => {
 test('escapes table pipes in names', () => {
   const md = render({ ...usage, byModel: [{ model: 'a|b', totals: totals(1, 1) }] }, null);
   assert.match(md, /\| a\\\|b \|/);
+  assert.ok(render({ ...usage, byModel: [{ model: 'a\\|b', totals: totals(1, 1) }] }, null).includes('| a\\\\\\|b |'));
 });
 
 test('renders the month report as markdown with change, weekly spend and next changes', () => {
