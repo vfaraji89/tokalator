@@ -1,5 +1,5 @@
 /**
- * Codegen: reads models.json → writes modelProfiles.ts + updates package.json enum.
+ * Codegen: reads the Claude models in models.json → writes modelProfiles.ts + updates package.json enum.
  *
  * Usage:
  *   npm run generate-models
@@ -27,14 +27,27 @@ interface ModelEntry {
   provider: 'anthropic' | 'openai' | 'google' | 'other';
   contextWindow: number;
   maxOutput: number;
-  rotThreshold: number;
   inputCostPerMTok: number;
   outputCostPerMTok: number;
   cachedInputCostPerMTok?: number;
+  cacheWriteCostPerMTok?: number;
+  fastMultiplier?: number;
   longContext?: LongContext;
   featured?: boolean;
   priceSource?: PriceSource;
   verifiedAt?: string;
+  priceChanges?: PriceChange[];
+}
+
+interface PriceChange {
+  effectiveFrom: string;
+  input: number;
+  output: number;
+  cacheRead?: number;
+  cacheWrite?: number;
+  longContext?: LongContext | null;
+  source: string;
+  note?: string;
 }
 
 interface ModelsConfig {
@@ -53,7 +66,8 @@ const packageJsonPath = path.join(root, 'package.json');
 // ─── Load source of truth ────────────────────────────────────────────────────
 
 const config: ModelsConfig = JSON.parse(fs.readFileSync(modelsJsonPath, 'utf8'));
-const { models, defaultModelId } = config;
+const { defaultModelId } = config;
+const models = config.models.filter(m => m.provider === 'anthropic');
 
 if (!models.find(m => m.id === defaultModelId)) {
   console.error(`defaultModelId "${defaultModelId}" not found in models array`);
@@ -65,6 +79,22 @@ for (const m of models) {
   if (typeof m.inputCostPerMTok !== 'number' || typeof m.outputCostPerMTok !== 'number') {
     console.error(`Model "${m.id}" is missing inputCostPerMTok or outputCostPerMTok`);
     process.exit(1);
+  }
+}
+
+for (const m of models) {
+  for (const c of m.priceChanges ?? []) {
+    const problem =
+      !/^\d{4}-\d{2}-\d{2}$/.test(c.effectiveFrom) ? 'effectiveFrom must be YYYY-MM-DD'
+        : typeof c.input !== 'number' || typeof c.output !== 'number' ? 'input and output are required'
+          : m.cachedInputCostPerMTok !== undefined && typeof c.cacheRead !== 'number' ? 'cacheRead is required because the model has a cached input price'
+            : m.cacheWriteCostPerMTok !== undefined && typeof c.cacheWrite !== 'number' ? 'cacheWrite is required because the model has a cache write price'
+              : !/^https:\/\//.test(c.source ?? '') ? 'source must be the pricing page URL'
+                : '';
+    if (problem) {
+      console.error(`Model "${m.id}" price change ${c.effectiveFrom}: ${problem}`);
+      process.exit(1);
+    }
   }
 }
 
@@ -106,7 +136,6 @@ for (const provider of providerOrder) {
     const prov  = `'${m.provider}'`.padEnd(13);
     const cw    = String(m.contextWindow).padStart(7);
     const mo    = String(m.maxOutput).padStart(6);
-    const rot   = String(m.rotThreshold).padStart(2);
     const inC   = fmtPrice(m.inputCostPerMTok).padStart(6);
     const outC  = fmtPrice(m.outputCostPerMTok).padStart(6);
     const ps    = m.priceSource ?? 'verified';
@@ -114,11 +143,16 @@ for (const provider of providerOrder) {
     const cache = m.cachedInputCostPerMTok !== undefined
       ? `, cachedInputCostPerMTok: ${fmtPrice(m.cachedInputCostPerMTok)}`
       : '';
+    const write = m.cacheWriteCostPerMTok !== undefined
+      ? `, cacheWriteCostPerMTok: ${fmtPrice(m.cacheWriteCostPerMTok)}`
+      : '';
+    const fast  = m.fastMultiplier !== undefined ? `, fastMultiplier: ${m.fastMultiplier}` : '';
     const lc    = m.longContext
       ? `, longContext: { threshold: ${m.longContext.threshold}, inputMultiplier: ${m.longContext.inputMultiplier}, outputMultiplier: ${m.longContext.outputMultiplier} }`
       : '';
     const feat  = m.featured ? ', featured: true' : '';
-    profileLines += `  { id: ${id}, label: ${label}, provider: ${prov}, contextWindow: ${cw}, maxOutput: ${mo}, rotThreshold: ${rot}, inputCostPerMTok: ${inC}, outputCostPerMTok: ${outC}${cache}${lc}, priceSource: '${ps}', verifiedAt: '${va}'${feat} },\n`;
+    const pc    = m.priceChanges?.length ? `, priceChanges: ${JSON.stringify(m.priceChanges)}` : '';
+    profileLines += `  { id: ${id}, label: ${label}, provider: ${prov}, contextWindow: ${cw}, maxOutput: ${mo}, inputCostPerMTok: ${inC}, outputCostPerMTok: ${outC}${cache}${write}${fast}${lc}, priceSource: '${ps}', verifiedAt: '${va}'${feat}${pc} },\n`;
   }
 }
 
@@ -131,6 +165,8 @@ const tsContent = `/**
  * Run: npm run generate-models
  */
 
+import { modelKey, windowFor, type PriceChange } from './claudeCodeUsage.pure';
+
 export type PriceSource = 'verified' | 'pending' | 'stale';
 
 export interface LongContext {
@@ -142,17 +178,19 @@ export interface LongContext {
 export interface ModelProfile {
   id: string;
   label: string;
-  provider: 'anthropic' | 'openai' | 'google' | 'other';
+  provider: 'anthropic' | 'other';
   contextWindow: number;
   maxOutput: number;
-  rotThreshold: number;
   inputCostPerMTok: number;
   outputCostPerMTok: number;
   cachedInputCostPerMTok?: number;
+  cacheWriteCostPerMTok?: number;
+  fastMultiplier?: number;
   longContext?: LongContext;
   priceSource: PriceSource;
   verifiedAt: string;
   featured?: boolean;
+  priceChanges?: PriceChange[];
 }
 
 export const BUNDLED_SCHEMA_VERSION = ${schemaVersion};
@@ -163,50 +201,30 @@ export const MODEL_PROFILES: ModelProfile[] = [${profileLines}];
 export const DEFAULT_MODEL_ID = '${defaultModelId}';
 
 /**
- * Find a model by partial ID or label match.
- * Priority: exact id → exact label → startsWith → contains.
+ * Exact match on the normalized id or label (see modelKey). Unknown ids return undefined.
  */
 export function findModel(
   query: string,
   catalog: ModelProfile[] = MODEL_PROFILES,
 ): ModelProfile | undefined {
-  const q = query.toLowerCase().replace(/[^a-z0-9.]/g, '');
+  const q = modelKey(query);
   if (!q) return undefined;
-
-  const exact = catalog.find(m =>
-    m.id.toLowerCase().replace(/[^a-z0-9.]/g, '') === q
-  );
-  if (exact) return exact;
-
-  const labelExact = catalog.find(m =>
-    m.label.toLowerCase().replace(/[^a-z0-9.]/g, '') === q
-  );
-  if (labelExact) return labelExact;
-
-  const startsWith = catalog.find(m => {
-    const mid = m.id.toLowerCase().replace(/[^a-z0-9.]/g, '');
-    const mlabel = m.label.toLowerCase().replace(/[^a-z0-9.]/g, '');
-    return mid.startsWith(q) || mlabel.startsWith(q);
-  });
-  if (startsWith) return startsWith;
-
-  return catalog.find(m => {
-    const mid = m.id.toLowerCase().replace(/[^a-z0-9.]/g, '');
-    const mlabel = m.label.toLowerCase().replace(/[^a-z0-9.]/g, '');
-    return mid.includes(q) || mlabel.includes(q) || q.includes(mid);
-  });
+  const hit = catalog.find(m => modelKey(m.id) === q) ?? catalog.find(m => modelKey(m.label) === q);
+  const window = hit ? windowFor(query, hit.contextWindow) : 0;
+  return hit && window !== hit.contextWindow ? { ...hit, contextWindow: window } : hit;
 }
 
 /**
- * Get a model profile by exact ID, falling back to default.
+ * The budget model for a saved setting: the matching profile, or the default when the setting
+ * names a model the catalog no longer has. Use findModel for ids read from logs.
  */
 export function getModel(
   id: string,
   catalog: ModelProfile[] = MODEL_PROFILES,
 ): ModelProfile {
-  return catalog.find(m => m.id === id)
-    || catalog.find(m => m.id === DEFAULT_MODEL_ID)
-    || MODEL_PROFILES.find(m => m.id === DEFAULT_MODEL_ID)!;
+  return findModel(id, catalog)
+    ?? catalog.find(m => m.id === DEFAULT_MODEL_ID)
+    ?? MODEL_PROFILES.find(m => m.id === DEFAULT_MODEL_ID)!;
 }
 
 /**

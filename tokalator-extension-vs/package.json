@@ -1,8 +1,8 @@
 {
   "name": "tokalator",
   "displayName": "Tokalator",
-  "description": "Open-source context engineering for AI coding: Claude Code, GitHub Copilot and Codex usage side by side, context budget, the memory files your agents load, pins into your agent, code maps, workspace security and model pricing.",
-  "version": "4.2.0",
+  "description": "See every token Claude Code spends: live context and cache, context rot, usage limits, what loads before you type, a year of usage history, and tools that keep CLAUDE.md, secrets and large files in order.",
+  "version": "4.26.0",
   "publisher": "vfaraji89",
   "license": "AGPL-3.0-or-later",
   "repository": {
@@ -15,14 +15,12 @@
   },
   "categories": [
     "AI",
-    "Chat",
     "Visualization",
     "Other"
   ],
   "keywords": [
     "claude-code",
     "claude",
-    "copilot",
     "tokens",
     "token-counter",
     "context",
@@ -34,21 +32,17 @@
     "ai",
     "tokalator",
     "open-source",
-    "copilot-usage",
-    "codex",
     "token-usage",
-    "github-copilot",
-    "openai-codex",
     "anthropic",
-    "agents-md",
     "claude-md",
     "skills",
     "hooks",
     "claude-code-hooks",
     "token-budget",
     "usage-tracker",
-    "dependency-check",
-    "security"
+    "security",
+    "claude-code-usage",
+    "usage-limits"
   ],
   "activationEvents": [
     "onStartupFinished"
@@ -73,108 +67,12 @@
         }
       ]
     },
-    "chatParticipants": [
-      {
-        "id": "tokalator.tokens",
-        "name": "tokalator",
-        "fullName": "Tokalator",
-        "description": "Count and manage your AI context token budget",
-        "isSticky": false,
-        "commands": [
-          {
-            "name": "count",
-            "description": "Show current token count and budget status"
-          },
-          {
-            "name": "optimize",
-            "description": "Close low-relevance tabs to free up tokens"
-          },
-          {
-            "name": "pin",
-            "description": "Pin a file so it's always included"
-          },
-          {
-            "name": "breakdown",
-            "description": "Show where your tokens are going"
-          },
-          {
-            "name": "instructions",
-            "description": "List, count, and estimate tokens for instruction files in workspace"
-          },
-          {
-            "name": "model",
-            "description": "Show or switch the active AI model"
-          },
-          {
-            "name": "unpin",
-            "description": "Unpin a file so it returns to normal relevance scoring"
-          },
-          {
-            "name": "reset",
-            "description": "Reset session state (chat turn counter)"
-          },
-          {
-            "name": "compaction",
-            "description": "Show per-turn token growth and compaction recommendations"
-          },
-          {
-            "name": "preview",
-            "description": "Preview token cost of your next message before sending"
-          },
-          {
-            "name": "secure",
-            "description": "Scan workspace security and auto-generate AI agent settings"
-          },
-          {
-            "name": "skill-gen",
-            "description": "Generate a checks skill (SKILL.md) from your build, lint and test commands"
-          },
-          {
-            "name": "settings-gen",
-            "description": "Create AGENTS.md and a CLAUDE.md that imports it, from your project files"
-          },
-          {
-            "name": "exit",
-            "description": "End the current session and save summary"
-          },
-          {
-            "name": "codemap",
-            "description": "Generate GLOSSARY.md and SITE-MAP.md for agents"
-          },
-          {
-            "name": "pricewatch",
-            "description": "Rate changes and their cost on your agents' last 7 days"
-          }
-        ]
-      }
-    ],
     "commands": [
       {
         "command": "tokalator.refresh",
         "title": "Refresh Token Count",
         "category": "Tokalator",
         "icon": "$(refresh)"
-      },
-      {
-        "command": "tokalator.optimize",
-        "title": "Optimize (Close Low-Relevance Tabs)",
-        "category": "Tokalator",
-        "icon": "$(sparkle)"
-      },
-      {
-        "command": "tokalator.pinFile",
-        "title": "Tokalator: Pin File",
-        "icon": "$(pin)"
-      },
-      {
-        "command": "tokalator.unpinFile",
-        "title": "Tokalator: Unpin File",
-        "icon": "$(pinned)"
-      },
-      {
-        "command": "tokalator.clearPins",
-        "title": "Clear All Pinned Files",
-        "category": "Tokalator"
       },
       {
         "command": "tokalator.refreshPricing",
@@ -193,10 +91,6 @@
         "title": "Tokalator: Send Feedback"
       },
       {
-        "command": "tokalator.survey",
-        "title": "Tokalator: Take the 1-Minute Survey"
-      },
-      {
         "command": "tokalator.telemetryShow",
         "title": "Tokalator: Show Telemetry Data"
       },
@@ -210,15 +104,11 @@
       },
       {
         "command": "tokalator.generateAgentFiles",
-        "title": "Tokalator: Create Agent Instructions (AGENTS.md, CLAUDE.md)"
+        "title": "Tokalator: Write Agent Instructions with AI (AGENTS.md, CLAUDE.md)"
       },
       {
         "command": "tokalator.generateSkill",
-        "title": "Tokalator: Generate Checks Skill (SKILL.md)"
-      },
-      {
-        "command": "tokalator.dependencyCheck",
-        "title": "Tokalator: Check Dependencies (Beta)"
+        "title": "Tokalator: Write Checks Skill with AI (SKILL.md)"
       },
       {
         "command": "tokalator.removeHook",
@@ -233,17 +123,24 @@
         "title": "Tokalator: Pause or Resume Claude Code Hooks (Beta)"
       },
       {
-        "command": "tokalator.priceWatch",
-        "title": "Tokalator: Price Watch Report"
-      },
-      {
         "command": "tokalator.codeMaps",
-        "title": "Tokalator: Generate Code Maps (GLOSSARY.md, SITE-MAP.md)"
+        "title": "Tokalator: Write Code Maps with AI (GLOSSARY.md, SITE-MAP.md)"
       },
       {
-        "command": "tokalator.showAgents",
-        "title": "Tokalator: Compare Agents",
-        "icon": "$(split-horizontal)"
+        "command": "tokalator.writeHandoff",
+        "title": "Tokalator: Write Handoff Note"
+      },
+      {
+        "command": "tokalator.instructionsDoctor",
+        "title": "Tokalator: Check Agent Instructions"
+      },
+      {
+        "command": "tokalator.contextIgnore",
+        "title": "Tokalator: Hide Large Files from Agents"
+      },
+      {
+        "command": "tokalator.chooseAgent",
+        "title": "Tokalator: Choose Agent for Workspace Tools"
       },
       {
         "command": "tokalator.gettingStarted",
@@ -253,6 +150,10 @@
         "command": "tokalator.openInEditor",
         "title": "Tokalator: Open Dashboard in Editor",
         "icon": "$(link-external)"
+      },
+      {
+        "command": "tokalator.recap",
+        "title": "Tokalog: Save Year Recap"
       }
     ],
     "menus": {
@@ -263,43 +164,9 @@
           "group": "navigation"
         },
         {
-          "command": "tokalator.optimize",
-          "when": "view == tokalator.dashboard",
-          "group": "navigation"
-        },
-        {
-          "command": "tokalator.showAgents",
-          "when": "view == tokalator.dashboard",
-          "group": "navigation"
-        },
-        {
           "command": "tokalator.openInEditor",
           "when": "view == tokalator.dashboard",
           "group": "navigation"
-        }
-      ],
-      "editor/title/context": [
-        {
-          "command": "tokalator.pinFile",
-          "when": "resourceScheme == file && resourcePath not in tokalator.pinnedPaths",
-          "group": "tokalator@1"
-        },
-        {
-          "command": "tokalator.unpinFile",
-          "when": "resourceScheme == file && resourcePath in tokalator.pinnedPaths",
-          "group": "tokalator@1"
-        }
-      ],
-      "explorer/context": [
-        {
-          "command": "tokalator.pinFile",
-          "when": "resourceScheme == file && !explorerResourceIsFolder && resourcePath not in tokalator.pinnedPaths",
-          "group": "tokalator@1"
-        },
-        {
-          "command": "tokalator.unpinFile",
-          "when": "resourceScheme == file && !explorerResourceIsFolder && resourcePath in tokalator.pinnedPaths",
-          "group": "tokalator@1"
         }
       ],
       "commandPalette": [
@@ -312,13 +179,6 @@
     "configuration": {
       "title": "Tokalator",
       "properties": {
-        "tokalator.relevanceThreshold": {
-          "type": "number",
-          "default": 0.3,
-          "minimum": 0,
-          "maximum": 1,
-          "description": "Tabs below this relevance score are marked as distractors (0-1)"
-        },
         "tokalator.windowSize": {
           "type": "number",
           "default": 0,
@@ -326,101 +186,87 @@
         },
         "tokalator.model": {
           "type": "string",
-          "default": "claude-opus-5-5",
+          "default": "claude-opus-5-6",
           "enum": [
+            "claude-fable-5-2",
+            "claude-mythos-5-2",
             "claude-fable-5-1",
             "claude-mythos-5-1",
             "claude-fable-5",
             "claude-mythos-5",
+            "claude-opus-5-6",
             "claude-opus-5-5",
             "claude-opus-5",
             "claude-opus-4.8",
             "claude-opus-4.7",
             "claude-opus-4.6",
             "claude-opus-4.5",
+            "claude-sonnet-5-6",
             "claude-sonnet-5-5",
             "claude-sonnet-5",
             "claude-sonnet-4.6",
+            "claude-sonnet-4.5",
             "claude-haiku-5-5",
-            "claude-haiku-4.5",
-            "gpt-6-astra",
-            "gpt-6.1-sol",
-            "gpt-6-luna",
-            "gpt-5.6-sol",
-            "gpt-5.6-terra",
-            "gpt-5.6-luna",
-            "gpt-5.5",
-            "gpt-5.4",
-            "gpt-5.4-mini",
-            "gpt-5.4-nano",
-            "gpt-5.3-codex",
-            "gemini-3.8-flash",
-            "gemini-3.6-flash",
-            "gemini-3.5-flash",
-            "gemini-3.1-pro-preview",
-            "gemini-3-flash-preview",
-            "gemini-2.5-pro"
+            "claude-haiku-4.5"
           ],
           "enumDescriptions": [
+            "Claude Fable 5.2 — 1M tokens — $8.00/$40.00 per MTok",
+            "Claude Mythos 5.2 — 1M tokens — $8.00/$40.00 per MTok",
             "Claude Fable 5.1 — 1M tokens — $10.00/$50.00 per MTok",
             "Claude Mythos 5.1 — 1M tokens — $10.00/$50.00 per MTok",
             "Claude Fable 5 — 1M tokens — $10.00/$50.00 per MTok",
             "Claude Mythos 5 — 1M tokens — $10.00/$50.00 per MTok",
+            "Claude Opus 5.6 — 1M tokens — $4.00/$20.00 per MTok",
             "Claude Opus 5.5 — 1M tokens — $4.00/$20.00 per MTok",
             "Claude Opus 5 — 1M tokens — $5.00/$25.00 per MTok",
             "Claude Opus 4.8 — 1M tokens — $5.00/$25.00 per MTok",
             "Claude Opus 4.7 — 1M tokens — $5.00/$25.00 per MTok",
             "Claude Opus 4.6 — 1M tokens — $5.00/$25.00 per MTok",
             "Claude Opus 4.5 — 200K tokens — $5.00/$25.00 per MTok",
+            "Claude Sonnet 5.6 — 1M tokens — $2.00/$10.00 per MTok",
             "Claude Sonnet 5.5 — 1M tokens — $2.00/$10.00 per MTok",
             "Claude Sonnet 5 — 1M tokens — $2.00/$10.00 per MTok",
             "Claude Sonnet 4.6 — 1M tokens — $3.00/$15.00 per MTok",
+            "Claude Sonnet 4.5 — 200K tokens — $3.00/$15.00 per MTok",
             "Claude Haiku 5.5 — 1M tokens — $0.100/$0.500 per MTok",
-            "Claude Haiku 4.5 — 200K tokens — $1.00/$5.00 per MTok",
-            "GPT-6 Astra — 1.05M tokens — $10.00/$50.00 per MTok",
-            "GPT-6.1 Sol — 1.05M tokens — $2.00/$10.00 per MTok",
-            "GPT-6 Luna — 1.05M tokens — $0.100/$0.500 per MTok",
-            "GPT-5.6 Sol — 1.05M tokens — $4.00/$20.00 per MTok",
-            "GPT-5.6 Terra — 1.05M tokens — $2.00/$12.00 per MTok",
-            "GPT-5.6 Luna — 1.05M tokens — $0.200/$1.20 per MTok",
-            "GPT-5.5 — 1.05M tokens — $5.00/$30.00 per MTok",
-            "GPT-5.4 — 1.05M tokens — $2.50/$15.00 per MTok",
-            "GPT-5.4 mini — 400K tokens — $0.750/$4.50 per MTok",
-            "GPT-5.4 nano — 400K tokens — $0.200/$1.25 per MTok",
-            "GPT-5.3-Codex — 400K tokens — $1.75/$14.00 per MTok",
-            "Gemini 3.8 Flash — 1.05M tokens — $0.750/$3.75 per MTok",
-            "Gemini 3.6 Flash — 1.05M tokens — $0.750/$3.75 per MTok",
-            "Gemini 3.5 Flash — 1.05M tokens — $1.50/$9.00 per MTok",
-            "Gemini 3.1 Pro — 1.05M tokens — $2.00/$12.00 per MTok",
-            "Gemini 3 Flash — 1.05M tokens — $0.500/$3.00 per MTok",
-            "Gemini 2.5 Pro — 1.05M tokens — $1.25/$10.00 per MTok"
+            "Claude Haiku 4.5 — 200K tokens — $1.00/$5.00 per MTok"
           ],
-          "description": "AI model to calculate context budget against"
+          "description": "Claude model used for context estimates"
         },
         "tokalator.autoRefreshInterval": {
           "type": "number",
-          "default": 2000,
-          "description": "Dashboard refresh interval in milliseconds"
-        },
-        "tokalator.enableSessionLogging": {
-          "type": "boolean",
-          "default": false,
-          "description": "Enable opt-in session logging for research studies. Logs only aggregate counts and scores — no file names or contents."
+          "default": 15000,
+          "minimum": 5000,
+          "description": "Dashboard refresh interval in milliseconds (minimum 5000)"
         },
         "tokalator.claudeCode.enabled": {
           "type": "boolean",
           "default": true,
           "description": "Show token usage and cost from local Claude Code session logs (CLI and VS Code extension) for this workspace. Reads ~/.claude/projects (or CLAUDE_CONFIG_DIR) on this machine; nothing is uploaded."
         },
-        "tokalator.agents.copilot.enabled": {
+        "tokalator.claudeCodeUpdates": {
           "type": "boolean",
           "default": true,
-          "description": "Show GitHub Copilot usage: Copilot Chat sessions that VS Code stores for this workspace, and Copilot CLI sessions started in this workspace. Read locally; nothing is uploaded."
+          "tags": [
+            "usesOnlineServices"
+          ],
+          "markdownDescription": "Once a day, download the public Claude Code changelog and commands reference to show updates that touch what you use and suggest the next command to try. Plain GET requests with cache headers only; nothing about you or your sessions is sent. Works offline from the last download."
         },
-        "tokalator.agents.codex.enabled": {
-          "type": "boolean",
-          "default": true,
-          "description": "Show OpenAI Codex CLI usage for sessions started in this workspace, read from local Codex session logs (CODEX_HOME or ~/.codex). Nothing is uploaded."
+        "tokalator.agent": {
+          "type": "string",
+          "scope": "application",
+          "default": "ask",
+          "enum": [
+            "ask",
+            "claude",
+            "claude-vscode"
+          ],
+          "enumDescriptions": [
+            "Ask the first time, then remember",
+            "Claude Code in a terminal",
+            "Claude Code panel (you press Enter)"
+          ],
+          "description": "Where Claude Code opens when it writes instructions, skills, code maps and handoff notes."
         },
         "tokalator.costDisplay": {
           "type": "string",
@@ -445,11 +291,6 @@
             "telemetry"
           ],
           "markdownDescription": "Share anonymous daily usage counts (feature use, model IDs, Claude Code totals) with tokalator.ai to improve the extension. Off by default. Never includes code, file names, paths, or prompts. Also requires VS Code telemetry to be on. Use **Tokalator: Show Telemetry Data** to see exactly what is sent and **Tokalator: Delete My Telemetry Data** to erase it. [Privacy policy](https://tokalator.ai/privacy#telemetry)"
-        },
-        "tokalator.dependencyCheck.auto": {
-          "type": "boolean",
-          "default": false,
-          "markdownDescription": "Check every lockfile for known vulnerabilities and outdated packages once a day, and warn about critical or high issues or an end-of-life runtime. Package names and versions are sent to OSV.dev, the package registries and endoflife.date. Off by default."
         }
       }
     },
@@ -457,15 +298,15 @@
       {
         "id": "gettingStarted",
         "title": "Get started with Tokalator",
-        "description": "See every token your AI coding spends, in five short steps.",
+        "description": "See every token Claude Code spends, in five short steps.",
         "steps": [
           {
             "id": "openSidebar",
             "title": "Open the Tokalator sidebar",
-            "description": "The meter shows how full your agent's context window is, read from Claude Code, Copilot or Codex as you work.\n[Open Tokalator](command:tokalator.dashboard.focus)",
+            "description": "The meter shows how full Claude Code's context window is, how long its cache stays warm and when a session starts to lose quality.\n[Open Tokalator](command:tokalator.dashboard.focus)",
             "media": {
-              "image": "media/walkthrough/sidebar.png",
-              "altText": "Tokalator budget meter, active model and session pills"
+              "svg": "media/walkthrough/session.svg",
+              "altText": "Session tab with context, limits and findings"
             },
             "completionEvents": [
               "onView:tokalator.dashboard"
@@ -474,33 +315,33 @@
           {
             "id": "costDisplay",
             "title": "Choose tokens or dollars",
-            "description": "On a Claude, Copilot or ChatGPT subscription? Show tokens instead of API-equivalent dollars. Use the $ / Tokens / Both switch on any agent card, or the setting.\n[Open the setting](command:workbench.action.openSettings?%22tokalator.costDisplay%22)",
+            "description": "On a Claude subscription? Show tokens instead of API-equivalent dollars. Use the $ / tok / both switch, or the setting.\n[Open the setting](command:workbench.action.openSettings?%22tokalator.costDisplay%22)",
             "media": {
-              "image": "media/walkthrough/cost.png",
-              "altText": "Agent card with the dollars, tokens and both switch"
+              "svg": "media/walkthrough/cost.svg",
+              "altText": "Dollars, tokens and both switch"
             },
             "completionEvents": [
               "onSettingChanged:tokalator.costDisplay"
             ]
           },
           {
-            "id": "compareAgents",
-            "title": "Compare your agents side by side",
-            "description": "Usage from every agent appears automatically from their local logs. The All tab puts them side by side on one scale; tap one to see its details.\n[Compare agents](command:tokalator.showAgents)",
+            "id": "tokalog",
+            "title": "Keep your usage history",
+            "description": "The Tokalog tab keeps daily counts after Claude Code deletes its transcripts: a 20-week heatmap, cache hit and top projects. Save your year as one image, a ray for every day.\n[Save year recap](command:tokalator.recap)",
             "media": {
-              "image": "media/walkthrough/agents.png",
-              "altText": "All tab comparing Claude Code, Copilot Chat and Codex"
+              "svg": "media/walkthrough/recap.svg",
+              "altText": "Year recap card: a wheel with a ray for every day, prompts, tokens, longest streak, busiest day, cache hit, tool calls and sessions"
             },
             "completionEvents": [
-              "onCommand:tokalator.showAgents"
+              "onCommand:tokalator.recap"
             ]
           },
           {
             "id": "secure",
             "title": "Keep secrets away from agents",
-            "description": "Secure Workspace finds .env files and keys, hides them from AI agents, then checks the result.\n[Secure this workspace](command:tokalator.secure)",
+            "description": "Secure Workspace finds .env files and keys, hides them from Claude Code, then checks the result.\n[Secure this workspace](command:tokalator.secure)",
             "media": {
-              "image": "media/walkthrough/tools.png",
+              "svg": "media/walkthrough/tools.svg",
               "altText": "Workspace tools with Secure Workspace"
             },
             "completionEvents": [
@@ -509,10 +350,10 @@
           },
           {
             "id": "codeMaps",
-            "title": "Give your agents a map",
-            "description": "Code maps write GLOSSARY.md and SITE-MAP.md from your source so agents find the right files first. Built locally, no model calls.\n[Generate code maps](command:tokalator.codeMaps)",
+            "title": "Give Claude Code a map",
+            "description": "Claude Code writes GLOSSARY.md and SITE-MAP.md from facts Tokalator gathers, so it finds the right files first. Tokalator then checks every path.\n[Generate code maps](command:tokalator.codeMaps)",
             "media": {
-              "image": "media/walkthrough/tools.png",
+              "svg": "media/walkthrough/tools.svg",
               "altText": "Workspace tools with Code Maps"
             },
             "completionEvents": [
@@ -521,29 +362,43 @@
           }
         ]
       }
-    ]
+    ],
+    "icons": {
+      "tokalator-mark": {
+        "description": "Tokalator mark",
+        "default": {
+          "fontPath": "./media/fonts/tokalator-icons.woff",
+          "fontCharacter": "\\E001"
+        }
+      }
+    }
   },
   "scripts": {
-    "vscode:prepublish": "npm run compile",
-    "compile": "esbuild ./src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --sourcemap",
-    "watch": "esbuild ./src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --sourcemap --watch",
-    "generate-models": "npx tsx scripts/generate-models.ts",
-    "package": "npm run compile && npx @vscode/vsce package --no-dependencies",
+    "vscode:prepublish": "node scripts/build.mjs",
+    "compile": "node scripts/build.mjs",
+    "watch": "node scripts/build.mjs --watch",
+    "generate-models": "tsx scripts/generate-models.ts",
+    "package": "pnpm run compile && vsce package --no-dependencies",
     "lint": "eslint src",
     "test": "jest --verbose",
-    "test:e2e": "npm run compile && node test/e2e/run.js"
+    "test:e2e": "pnpm run compile && node e2e/run.js",
+    "build:icons": "tsx scripts/build-icon-font.ts"
   },
   "devDependencies": {
     "@types/jest": "^30.0.0",
     "@types/node": "^24.12.0",
-    "@types/vscode": "~1.99.0",
-    "@vscode/vsce": "^4.1.1",
+    "@types/vscode": "^1.99.0",
+    "@vscode/vsce": "^4.0.0",
     "esbuild": "^0.28.2",
     "eslint": "^10.15.0",
     "jest": "^30.5.2",
-    "ts-jest": "^29.4.15",
+    "svg2ttf": "6.0.3",
+    "svgicons2svgfont": "12.0.0",
+    "ts-jest": "^29.4.14",
+    "tsx": "4.23.15",
+    "ttf2woff": "3.0.0",
     "typescript": "^5.5.0",
-    "typescript-eslint": "^8.74.0"
+    "typescript-eslint": "^8.73.0"
   },
   "dependencies": {
     "@anthropic-ai/tokenizer": "^0.0.4",
@@ -555,8 +410,8 @@
     "url": "https://github.com/vfaraji89/tokalator/issues"
   },
   "galleryBanner": {
-    "color": "#0c0c0f",
-    "theme": "dark"
+    "color": "#fff6f4",
+    "theme": "light"
   },
   "overrides": {
     "@istanbuljs/load-nyc-config": {

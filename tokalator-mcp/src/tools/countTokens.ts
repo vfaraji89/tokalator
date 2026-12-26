@@ -1,12 +1,12 @@
 import { readFileSync } from 'fs';
 import { z } from 'zod';
 import { TokenizerService } from '../core/tokenizerService.js';
-import { getModel, DEFAULT_MODEL_ID } from '../core/modelProfiles.js';
+import { clip, pickModel, unknownModel, DEFAULT_MODEL_ID } from '../core/modelProfiles.js';
 
 export const countTokensSchema = {
-  text: z.string().optional().describe('Text to count tokens in'),
-  file: z.string().optional().describe('Absolute or relative file path to read and count'),
-  model: z.string().optional().describe(`Claude model ID (default: ${DEFAULT_MODEL_ID})`),
+  text: z.string().max(5_000_000).optional().describe('Text to count tokens in'),
+  file: z.string().max(4096).optional().describe('Absolute or relative file path to read and count'),
+  model: z.string().max(100).optional().describe(`Claude model ID (default: ${DEFAULT_MODEL_ID})`),
 };
 
 export async function countTokens(
@@ -19,7 +19,8 @@ export async function countTokens(
     return 'Error: provide either `text` or `file`.';
   }
 
-  const model = getModel(modelId ?? DEFAULT_MODEL_ID);
+  const model = pickModel(modelId);
+  if (!model) return unknownModel(modelId);
   let content: string;
   let source: string;
 
@@ -28,7 +29,7 @@ export async function countTokens(
       content = readFileSync(file, 'utf-8');
       source = file;
     } catch (e) {
-      return `Error reading file "${file}": ${String(e)}`;
+      return `Error reading file "${clip(file)}": ${(e as NodeJS.ErrnoException).code ?? 'read failed'}`;
     }
   } else {
     content = text!;

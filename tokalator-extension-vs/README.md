@@ -1,79 +1,64 @@
 # Tokalator
 
-**See every token your AI coding spends.** Context budget plus Claude Code, GitHub Copilot and Codex usage, tab relevance and secret-file protection, in your VS Code sidebar.
+**See what Claude Code spends, and when a session goes bad.** Context, cache, usage limits, harness cost and your own usage history, in the VS Code sidebar.
 
 [Install](https://marketplace.visualstudio.com/items?itemName=vfaraji89.tokalator) · [Try it in your browser](https://tokalator.ai/extension) · [Changelog](https://github.com/vfaraji89/tokalator/blob/main/tokalator-extension-vs/CHANGELOG.md) · Free and open source (AGPL-3.0)
 
-[![Watch the short Tokalator tour](https://tokalator.ai/videos/tokalator-4.2-how-to.jpg)](https://tokalator.ai/#tour)
+<img src="media/readme/recap.png" alt="Tokalog year recap card with sample data" width="560">
 
-![Tokalator dashboard](https://tokalator.ai/screenshots/dashboard-demo.gif)
+Works with Claude Code in VS Code and in the terminal. It reads the session logs Claude Code already keeps on your machine, so there is nothing to set up.
 
-## Features
+## Three tabs
 
-- **Context budget.** Tokens used against your model's window, split into files, instructions, conversation and output reserve. Shows turns left before the window fills.
-- **Agent usage.** Claude Code, GitHub Copilot (Chat and CLI) and Codex, each in its own tab: turns, tokens, cache hits and cost, read from their local logs. Updates every 15 seconds. Nothing to set up.
-- **All agents side by side.** The All tab compares every active agent: today's usage, turns, context used and model. `Tokalator: Compare Agents` opens it.
-- **Agent memory.** Every file your agents load for this workspace (CLAUDE.md, Claude Code memory, skills, subagents, AGENTS.md, Copilot instructions) with its token count. Click to open and edit.
-- **Session facts.** Context used, turns left, subagent share, output including thinking, cache share and the last 5 hours of usage, measured from the logs.
-- **Tokens or dollars.** On a subscription? Switch to tokens and every dollar amount disappears.
-- **Tab relevance and pins.** Every open tab gets a score from 0 to 1. Close the noise in one click. Pin a file to keep it at full relevance and add it to the agent you follow (right-click a tab or file, or use the pin in the sidebar).
-- **32 current models.** Claude, GPT and Gemini with verified prices and long-context rates. Detects your Copilot chat model.
-- **Secure Workspace.** Checks that every secret file is hidden from agents, fixes the gaps, then verifies.
-- **Agent instructions and checks skill.** One click writes `AGENTS.md` from your real commands and layout (Codex and Copilot read it), a `CLAUDE.md` that imports it for Claude Code, and a SKILL.md that runs your checks before an agent finishes. Existing files are never overwritten.
-- **Dependency Check (beta).** Every lockfile in the workspace, any ecosystem: known vulnerabilities from OSV.dev, outdated direct dependencies, and runtime end-of-life dates. Safe updates run only when you pick one.
-- **Claude Code hooks and tool use (beta).** See, check, pause and remove hooks across all settings scopes, and see which tools and command-line programs Claude Code ran.
-- **Code maps.** Writes `GLOSSARY.md` and `SITE-MAP.md` so agents find the right files first. Built locally, no model calls.
+- **Session.** Context used, turns left, cache time left, five-hour and weekly limits, and what to look at now. Your recent sessions show what resuming costs against starting fresh. A session that is losing quality (repeated reads, error loops, compactions) is marked.
+- **Harness.** The tokens every request carries before you type, by skill, tool, MCP server and instruction file, with uses and weekly cost. Suggestions open the right settings key. Nothing is changed for you.
+- **Tokalog.** Your history and what to do about it: usage today, this week and this year, the one change worth making this week, a 20-week heatmap and streak, tokens per prompt, model mix and top projects. Ask it a question and Claude Code answers from your ledger. Tokalog 0.26 keeps the daily counts in `~/.tokalog` after Claude Code deletes its transcripts. `Tokalog: Save Year Recap` draws your year as one image, a ray for every day, and saves it as PNG or SVG.
 
-## What it tracks
+## Also in the box
 
-| Assistant | What it sees | Cost |
-| --- | --- | --- |
-| Claude Code | Turns, tokens, cache hits, context size per turn | Exact tokens |
-| GitHub Copilot Chat | Turns, model, prompt and output tokens from the sessions VS Code keeps | Exact where recorded, estimated otherwise |
-| Copilot CLI and Codex CLI | Turns, tokens and model from their session logs | Exact tokens |
-| Any assistant | Open tabs, pinned files, instruction and memory files | Estimate |
+- **Next command.** The one Claude Code command worth running next, such as `/compact` before the window fills, with the evidence from your logs.
+- **Claude Code updates.** The releases since yours that touch what you use, and removed commands you still type.
+- **Model advice.** A cheaper model or effort for a task type, when your own history shows it succeeds as often.
+- **Memory list.** Every file Claude Code loads for this workspace, with its token count. Click to edit.
+- **Open files.** The estimated tokens of every open file, largest first.
+- **Secure Workspace.** Finds secret files and risky Claude Code settings, fixes the gaps, then verifies.
+- **Workspace tools.** Claude Code writes your instructions, checks skill, code maps and handoff note from facts Tokalator reads in the repository. Tokalator then checks every path and command.
+- **Check instructions, hide large files.** Finds stale paths and duplicate lines, and adds deny rules for lockfiles and build output you pick.
+- **Hooks and tool use (beta).** See, check, pause and remove hooks across all settings scopes.
 
-Costs are **API-equivalent**: what the tokens would cost at API list prices. Subscriptions (Claude, Copilot, ChatGPT) are not billed per token, so you can show tokens instead with `tokalator.costDisplay`. VS Code records only the final prompt size of multi-step Copilot agent requests, so Copilot input can be undercounted.
+No AI slop: numbers come from your logs, estimates are marked, and files Claude Code writes are checked against your repo.
 
-## Chat commands
-
-Type `@tokalator` in chat:
-
-| Command | What it does |
-| --- | --- |
-| `/count`, `/breakdown` | Token count and where it goes |
-| `/optimize` | Close low-relevance tabs |
-| `/pin`, `/unpin` | Keep a file at full relevance |
-| `/model` | Show or switch the model |
-| `/compaction`, `/preview` | Growth per turn and next-turn preview |
-| `/instructions` | Instruction files and their token cost |
-| `/secure` | Workspace security audit |
-| `/codemap` | Generate code maps |
-| `/settings-gen`, `/skill-gen` | AGENTS.md with a CLAUDE.md that imports it, and a checks skill for Codex, VS Code and Claude Code |
-| `/pricewatch` | Price changes priced on your agents' last 7 days |
-| `/reset`, `/exit` | Reset the turn counter; end the session and save its summary |
+Costs are **API-equivalent**: what the tokens would cost at API list prices. Claude subscriptions are not billed per token, so set `tokalator.costDisplay` to `tokens` to hide dollar amounts.
 
 ## Privacy
 
-- **Zero data retention.** Your code, prompts, file names and paths never leave your machine, so nothing about your work is stored anywhere.
-- Runs locally. The only default network request downloads the public pricing catalog. Agent logs, memory files and hook settings are read on your machine and never uploaded.
-- Dependency Check, when you run it, sends package names and versions to OSV.dev, the package registries and endoflife.date. Nothing goes to Tokalator.
-- Telemetry is **off by default**. When enabled it sends anonymous daily counts only, never code, file names, paths or prompts. Show, export or delete it any time from the Command Palette.
+- Your code, prompts, file names and paths never leave your machine.
+- Default network requests are plain downloads that send nothing about you: the public pricing catalog, and once a day the public Claude Code changelog and commands page (`tokalator.claudeCodeUpdates`).
+- The Tokalog ledger in `~/.tokalog` holds daily counts, model and tool names and project folder names. No prompt text. Delete the folder to erase it.
+- Telemetry is **off by default**. When enabled it sends anonymous daily counts only. Show, export or delete it any time from the Command Palette.
 - Details: [tokalator.ai/privacy](https://tokalator.ai/privacy#telemetry)
 
 ## Settings
 
 | Setting | Default | |
 | --- | --- | --- |
-| `tokalator.model` | `claude-opus-5-5` | Fallback model when none is detected |
-| `tokalator.relevanceThreshold` | `0.3` | Score below which tabs are flagged |
-| `tokalator.claudeCode.enabled` | `true` | Show Claude Code usage |
-| `tokalator.agents.copilot.enabled` | `true` | Show Copilot Chat and Copilot CLI usage |
-| `tokalator.agents.codex.enabled` | `true` | Show Codex CLI usage |
+| `tokalator.claudeCode.enabled` | `true` | Read Claude Code session logs |
 | `tokalator.costDisplay` | `dollars` | Show usage as dollars, tokens or both |
+| `tokalator.agent` | `ask` | Where Claude Code opens for workspace tools |
+| `tokalator.model` | `claude-opus-5-6` | Fallback model when none is detected |
 | `tokalator.telemetry.enabled` | `false` | Opt-in anonymous usage counts |
 
-All settings: [tokalator.ai/extension](https://tokalator.ai/extension).
+## Why only Claude Code?
+
+Each AI coding tool works differently and keeps changing. I use Claude Code myself, so I chose to follow one tool properly and make the experience better for people who use Claude Code like me.
+
+The 4.20.0 VSIX on [GitHub Releases](https://github.com/vfaraji89/tokalator/releases) still reads Codex and Copilot. It gets no support or fixes.
+
+## Also from the author
+
+[Applied AI, Simplified](https://vfaraji89.github.io/applied-ai-simplified/): how Claude and MCP work in short animated docs, the jargon in plain words, and a map of applied AI tools.
+
+More about Tokalator, with free token and pricing tools in the browser: [tokalator.ai](https://tokalator.ai).
 
 ## Feedback
 

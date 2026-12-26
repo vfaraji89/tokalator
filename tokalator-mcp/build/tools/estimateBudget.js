@@ -1,14 +1,16 @@
 import { z } from 'zod';
 import { BudgetEstimator } from '../core/budgetEstimator.js';
-import { getModel, DEFAULT_MODEL_ID } from '../core/modelProfiles.js';
+import { pickModel, unknownModel, DEFAULT_MODEL_ID } from '../core/modelProfiles.js';
 export const estimateBudgetSchema = {
-    files: z.array(z.string()).describe('List of file paths to include in the budget'),
-    model: z.string().optional().describe(`Claude model ID (default: ${DEFAULT_MODEL_ID})`),
+    files: z.array(z.string().max(4096)).max(500).describe('List of file paths to include in the budget'),
+    model: z.string().max(100).optional().describe(`Claude model ID (default: ${DEFAULT_MODEL_ID})`),
     chat_turns: z.number().int().min(0).optional().describe('Number of chat turns so far (default: 0)'),
     instruction_files: z.number().int().min(0).optional().describe('Number of instruction files attached (default: 0)'),
 };
 export async function estimateBudget(input, tokenizer) {
-    const model = getModel(input.model ?? DEFAULT_MODEL_ID);
+    const model = pickModel(input.model);
+    if (!model)
+        return unknownModel(input.model);
     const chatTurns = input.chat_turns ?? 0;
     const instructionFiles = input.instruction_files ?? 0;
     const estimator = new BudgetEstimator(tokenizer);
@@ -34,10 +36,6 @@ export async function estimateBudget(input, tokenizer) {
     if (errors.length > 0) {
         lines.push('', 'Errors:');
         errors.forEach(f => lines.push(`  ${f.path}: ${f.error}`));
-    }
-    const rotWarning = model.rotThreshold;
-    if (chatTurns >= rotWarning) {
-        lines.push('', `Warning: ${chatTurns} turns >= rot threshold (${rotWarning}) — context may be stale`);
     }
     return lines.join('\n');
 }

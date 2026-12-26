@@ -1,0 +1,1615 @@
+{
+ "sessions": [
+  {
+   "sessionId": "sample",
+   "project": "api-service",
+   "cwd": "/sample",
+   "model": "Claude Opus 5.6",
+   "effort": "high",
+   "contextTokens": 640000,
+   "contextWindow": 1000000,
+   "turns": 18,
+   "lastAt": "__NOW__",
+   "cacheExpiresAt": "__IN_48__",
+   "resumeCost": 5.12,
+   "freshCost": 0.32
+  },
+  {
+   "sessionId": "s2",
+   "project": "api-service",
+   "cwd": "/sample",
+   "model": "Claude Opus 5.6",
+   "effort": "medium",
+   "contextTokens": 412000,
+   "contextWindow": 1000000,
+   "turns": 41,
+   "lastAt": "__AGO_1500__",
+   "cacheExpiresAt": "__IN_-1440__",
+   "resumeCost": 3.3,
+   "freshCost": 0.31
+  },
+  {
+   "sessionId": "s3",
+   "project": "api-service",
+   "cwd": "/sample",
+   "model": "Claude Sonnet 5.6",
+   "effort": "medium",
+   "contextTokens": 96000,
+   "contextWindow": 1000000,
+   "turns": 9,
+   "lastAt": "__AGO_4300__",
+   "cacheExpiresAt": "__IN_-4240__",
+   "resumeCost": 0.38,
+   "freshCost": 0.15
+  }
+ ],
+ "rot": {
+  "score": 41,
+  "level": "watch",
+  "fill": 0.64,
+  "turnsSinceCompact": 9,
+  "rereads": 4,
+  "errorRate": 0.08,
+  "reverts": 0,
+  "callGrowth": 3.1
+ },
+ "limits": {
+  "agent": "claude-code",
+  "source": "statusline",
+  "status": "ok",
+  "stretch": [],
+  "windows": [
+   {
+    "window": "5h",
+    "usedPercent": 62,
+    "resetInMinutes": 98,
+    "level": "watch"
+   },
+   {
+    "window": "7d",
+    "usedPercent": 31,
+    "resetInMinutes": 5200,
+    "level": "ok"
+   }
+  ]
+ },
+ "tokalog": {
+  "since": "2026-07-09",
+  "syncedAt": "2026-12-26T12:00:00.000Z",
+  "ranges": {
+   "today": {
+    "tokens": 36467415.10030864,
+    "prompts": 21,
+    "requests": 189,
+    "tools": 210,
+    "sessions": 4,
+    "projects": 4,
+    "cacheHit": 0.9652509652509652,
+    "cost": 17.498759645061725,
+    "unpriced": 0
+   },
+   "week": {
+    "tokens": 229416660.45487657,
+    "prompts": 141,
+    "requests": 1269,
+    "tools": 1410,
+    "sessions": 28,
+    "projects": 4,
+    "cacheHit": 0.9652509652509653,
+    "cost": 110.0847698919753,
+    "unpriced": 0
+   },
+   "year": {
+    "tokens": 4832758791.820181,
+    "prompts": 2165,
+    "requests": 19485,
+    "tools": 21650,
+    "sessions": 460,
+    "projects": 4,
+    "cacheHit": 0.9652509652509644,
+    "cost": 2318.9821457870376,
+    "unpriced": 0
+   }
+  },
+  "yearLabel": "2026",
+  "heat": [
+   [
+    {
+     "day": "2026-08-10",
+     "tokens": 38898335.589382716,
+     "level": 3
+    },
+    {
+     "day": "2026-08-11",
+     "tokens": 46188435.31477366,
+     "level": 4
+    },
+    {
+     "day": "2026-08-12",
+     "tokens": 47222268.13592592,
+     "level": 4
+    },
+    {
+     "day": "2026-08-13",
+     "tokens": 34115710.18487654,
+     "level": 2
+    },
+    {
+     "day": "2026-08-14",
+     "tokens": 34898020.74724279,
+     "level": 2
+    },
+    {
+     "day": "2026-08-15",
+     "tokens": 0,
+     "level": 0
+    },
+    {
+     "day": "2026-08-16",
+     "tokens": 0,
+     "level": 0
+    }
+   ],
+   [
+    {
+     "day": "2026-08-17",
+     "tokens": 57848878.94045267,
+     "level": 4
+    },
+    {
+     "day": "2026-08-18",
+     "tokens": 40133008.4218107,
+     "level": 3
+    },
+    {
+     "day": "2026-08-19",
+     "tokens": 51899062.971234575,
+     "level": 4
+    },
+    {
+     "day": "2026-08-20",
+     "tokens": 0,
+     "level": 0
+    },
+    {
+     "day": "2026-08-21",
+     "tokens": 59191177.18707818,
+     "level": 4
+    },
+    {
+     "day": "2026-08-22",
+     "tokens": 51467098.33358024,
+     "level": 4
+    },
+    {
+     "day": "2026-08-23",
+     "tokens": 64878463.01440328,
+     "level": 4
+    }
+   ],
+   [
+    {
+     "day": "2026-08-24",
+     "tokens": 44226223.63156379,
+     "level": 3
+    },
+    {
+     "day": "2026-08-25",
+     "tokens": 0,
+     "level": 0
+    },
+    {
+     "day": "2026-08-26",
+     "tokens": 37537383.913292184,
+     "level": 2
+    },
+    {
+     "day": "2026-08-27",
+     "tokens": 33876230.02635802,
+     "level": 2
+    },
+    {
+     "day": "2026-08-28",
+     "tokens": 0,
+     "level": 0
+    },
+    {
+     "day": "2026-08-29",
+     "tokens": 0,
+     "level": 0
+    },
+    {
+     "day": "2026-08-30",
+     "tokens": 0,
+     "level": 0
+    }
+   ],
+   [
+    {
+     "day": "2026-08-31",
+     "tokens": 70790805.79061727,
+     "level": 4
+    },
+    {
+     "day": "2026-09-01",
+     "tokens": 44129132.408559665,
+     "level": 3
+    },
+    {
+     "day": "2026-09-02",
+     "tokens": 38390574.57458848,
+     "level": 3
+    },
+    {
+     "day": "2026-09-03",
+     "tokens": 0,
+     "level": 0
+    },
+    {
+     "day": "2026-09-04",
+     "tokens": 45376535.33997942,
+     "level": 4
+    },
+    {
+     "day": "2026-09-05",
+     "tokens": 0,
+     "level": 0
+    },
+    {
+     "day": "2026-09-06",
+     "tokens": 0,
+     "level": 0
+    }
+   ],
+   [
+    {
+     "day": "2026-09-07",
+     "tokens": 0,
+     "level": 0
+    },
+    {
+     "day": "2026-09-08",
+     "tokens": 39144796.45109053,
+     "level": 3
+    },
+    {
+     "day": "2026-09-09",
+     "tokens": 45239589.257160485,
+     "level": 3
+    },
+    {
+     "day": "2026-09-10",
+     "tokens": 36986219.696358025,
+     "level": 2
+    },
+    {
+     "day": "2026-09-11",
+     "tokens": 0,
+     "level": 0
+    },
+    {
+     "day": "2026-09-12",
+     "tokens": 0,
+     "level": 0
+    },
+    {
+     "day": "2026-09-13",
+     "tokens": 28266011.087201647,
+     "level": 1
+    }
+   ],
+   [
+    {
+     "day": "2026-09-14",
+     "tokens": 39213095.85263374,
+     "level": 3
+    },
+    {
+     "day": "2026-09-15",
+     "tokens": 60657107.575925924,
+     "level": 4
+    },
+    {
+     "day": "2026-09-16",
+     "tokens": 43884057.28893003,
+     "level": 3
+    },
+    {
+     "day": "2026-09-17",
+     "tokens": 0,
+     "level": 0
+    },
+    {
+     "day": "2026-09-18",
+     "tokens": 33635584.11425926,
+     "level": 2
+    },
+    {
+     "day": "2026-09-19",
+     "tokens": 0,
+     "level": 0
+    },
+    {
+     "day": "2026-09-20",
+     "tokens": 36102852.37201646,
+     "level": 2
+    }
+   ],
+   [
+    {
+     "day": "2026-09-21",
+     "tokens": 46095709.449999996,
+     "level": 4
+    },
+    {
+     "day": "2026-09-22",
+     "tokens": 0,
+     "level": 0
+    },
+    {
+     "day": "2026-09-23",
+     "tokens": 39714377.05320988,
+     "level": 3
+    },
+    {
+     "day": "2026-09-24",
+     "tokens": 58400095.27882716,
+     "level": 4
+    },
+    {
+     "day": "2026-09-25",
+     "tokens": 0,
+     "level": 0
+    },
+    {
+     "day": "2026-09-26",
+     "tokens": 0,
+     "level": 0
+    },
+    {
+     "day": "2026-09-27",
+     "tokens": 0,
+     "level": 0
+    }
+   ],
+   [
+    {
+     "day": "2026-09-28",
+     "tokens": 56519245.77502058,
+     "level": 4
+    },
+    {
+     "day": "2026-09-29",
+     "tokens": 34816845.08798354,
+     "level": 2
+    },
+    {
+     "day": "2026-09-30",
+     "tokens": 57348214.19222221,
+     "level": 4
+    },
+    {
+     "day": "2026-10-01",
+     "tokens": 48809066.72983539,
+     "level": 4
+    },
+    {
+     "day": "2026-10-02",
+     "tokens": 42454060.04495884,
+     "level": 3
+    },
+    {
+     "day": "2026-10-03",
+     "tokens": 0,
+     "level": 0
+    },
+    {
+     "day": "2026-10-04",
+     "tokens": 0,
+     "level": 0
+    }
+   ],
+   [
+    {
+     "day": "2026-10-05",
+     "tokens": 0,
+     "level": 0
+    },
+    {
+     "day": "2026-10-06",
+     "tokens": 31389379.02950617,
+     "level": 1
+    },
+    {
+     "day": "2026-10-07",
+     "tokens": 0,
+     "level": 0
+    },
+    {
+     "day": "2026-10-08",
+     "tokens": 36117911.49109053,
+     "level": 2
+    },
+    {
+     "day": "2026-10-09",
+     "tokens": 30487942.0637037,
+     "level": 1
+    },
+    {
+     "day": "2026-10-10",
+     "tokens": 0,
+     "level": 0
+    },
+    {
+     "day": "2026-10-11",
+     "tokens": 0,
+     "level": 0
+    }
+   ],
+   [
+    {
+     "day": "2026-10-12",
+     "tokens": 54018615.464506164,
+     "level": 4
+    },
+    {
+     "day": "2026-10-13",
+     "tokens": 59070883.13259258,
+     "level": 4
+    },
+    {
+     "day": "2026-10-14",
+     "tokens": 35136149.65045267,
+     "level": 2
+    },
+    {
+     "day": "2026-10-15",
+     "tokens": 37015019.25777777,
+     "level": 2
+    },
+    {
+     "day": "2026-10-16",
+     "tokens": 0,
+     "level": 0
+    },
+    {
+     "day": "2026-10-17",
+     "tokens": 30969811.683333334,
+     "level": 1
+    },
+    {
+     "day": "2026-10-18",
+     "tokens": 0,
+     "level": 0
+    }
+   ],
+   [
+    {
+     "day": "2026-10-19",
+     "tokens": 48158383.161893,
+     "level": 4
+    },
+    {
+     "day": "2026-10-20",
+     "tokens": 31459616.61537037,
+     "level": 1
+    },
+    {
+     "day": "2026-10-21",
+     "tokens": 38002481.04209876,
+     "level": 3
+    },
+    {
+     "day": "2026-10-22",
+     "tokens": 0,
+     "level": 0
+    },
+    {
+     "day": "2026-10-23",
+     "tokens": 40997383.763168715,
+     "level": 3
+    },
+    {
+     "day": "2026-10-24",
+     "tokens": 45984622.76265433,
+     "level": 4
+    },
+    {
+     "day": "2026-10-25",
+     "tokens": 0,
+     "level": 0
+    }
+   ],
+   [
+    {
+     "day": "2026-10-26",
+     "tokens": 30174195.00609053,
+     "level": 1
+    },
+    {
+     "day": "2026-10-27",
+     "tokens": 32922302.599999998,
+     "level": 1
+    },
+    {
+     "day": "2026-10-28",
+     "tokens": 0,
+     "level": 0
+    },
+    {
+     "day": "2026-10-29",
+     "tokens": 39751250.30292182,
+     "level": 3
+    },
+    {
+     "day": "2026-10-30",
+     "tokens": 38324098.619444445,
+     "level": 3
+    },
+    {
+     "day": "2026-10-31",
+     "tokens": 0,
+     "level": 0
+    },
+    {
+     "day": "2026-11-01",
+     "tokens": 0,
+     "level": 0
+    }
+   ],
+   [
+    {
+     "day": "2026-11-02",
+     "tokens": 45440988.753827155,
+     "level": 4
+    },
+    {
+     "day": "2026-11-03",
+     "tokens": 27908603.189732507,
+     "level": 1
+    },
+    {
+     "day": "2026-11-04",
+     "tokens": 0,
+     "level": 0
+    },
+    {
+     "day": "2026-11-05",
+     "tokens": 33616112.221666664,
+     "level": 2
+    },
+    {
+     "day": "2026-11-06",
+     "tokens": 35925945.75,
+     "level": 2
+    },
+    {
+     "day": "2026-11-07",
+     "tokens": 0,
+     "level": 0
+    },
+    {
+     "day": "2026-11-08",
+     "tokens": 0,
+     "level": 0
+    }
+   ],
+   [
+    {
+     "day": "2026-11-09",
+     "tokens": 35479072.57942387,
+     "level": 2
+    },
+    {
+     "day": "2026-11-10",
+     "tokens": 52822930.93810699,
+     "level": 4
+    },
+    {
+     "day": "2026-11-11",
+     "tokens": 39284236.81604938,
+     "level": 3
+    },
+    {
+     "day": "2026-11-12",
+     "tokens": 36014047.922016464,
+     "level": 2
+    },
+    {
+     "day": "2026-11-13",
+     "tokens": 0,
+     "level": 0
+    },
+    {
+     "day": "2026-11-14",
+     "tokens": 0,
+     "level": 0
+    },
+    {
+     "day": "2026-11-15",
+     "tokens": 0,
+     "level": 0
+    }
+   ],
+   [
+    {
+     "day": "2026-11-16",
+     "tokens": 33259713.99218107,
+     "level": 2
+    },
+    {
+     "day": "2026-11-17",
+     "tokens": 29806970.46092592,
+     "level": 1
+    },
+    {
+     "day": "2026-11-18",
+     "tokens": 35743566.119465016,
+     "level": 2
+    },
+    {
+     "day": "2026-11-19",
+     "tokens": 29650029.041316874,
+     "level": 1
+    },
+    {
+     "day": "2026-11-20",
+     "tokens": 51197657.651975304,
+     "level": 4
+    },
+    {
+     "day": "2026-11-21",
+     "tokens": 31538452.577263374,
+     "level": 1
+    },
+    {
+     "day": "2026-11-22",
+     "tokens": 0,
+     "level": 0
+    }
+   ],
+   [
+    {
+     "day": "2026-11-23",
+     "tokens": 37001174.74407407,
+     "level": 2
+    },
+    {
+     "day": "2026-11-24",
+     "tokens": 24091198.16530864,
+     "level": 1
+    },
+    {
+     "day": "2026-11-25",
+     "tokens": 47511397.43969135,
+     "level": 4
+    },
+    {
+     "day": "2026-11-26",
+     "tokens": 35320878.2191358,
+     "level": 2
+    },
+    {
+     "day": "2026-11-27",
+     "tokens": 25195637.35670782,
+     "level": 1
+    },
+    {
+     "day": "2026-11-28",
+     "tokens": 41350992.72374486,
+     "level": 3
+    },
+    {
+     "day": "2026-11-29",
+     "tokens": 0,
+     "level": 0
+    }
+   ],
+   [
+    {
+     "day": "2026-11-30",
+     "tokens": 0,
+     "level": 0
+    },
+    {
+     "day": "2026-12-01",
+     "tokens": 33305563.9218107,
+     "level": 2
+    },
+    {
+     "day": "2026-12-02",
+     "tokens": 41040774.29407407,
+     "level": 3
+    },
+    {
+     "day": "2026-12-03",
+     "tokens": 0,
+     "level": 0
+    },
+    {
+     "day": "2026-12-04",
+     "tokens": 24833352.86707819,
+     "level": 1
+    },
+    {
+     "day": "2026-12-05",
+     "tokens": 42441660.09487654,
+     "level": 3
+    },
+    {
+     "day": "2026-12-06",
+     "tokens": 0,
+     "level": 0
+    }
+   ],
+   [
+    {
+     "day": "2026-12-07",
+     "tokens": 40399864.17156379,
+     "level": 3
+    },
+    {
+     "day": "2026-12-08",
+     "tokens": 29717910.881728396,
+     "level": 1
+    },
+    {
+     "day": "2026-12-09",
+     "tokens": 38809772.418127574,
+     "level": 3
+    },
+    {
+     "day": "2026-12-10",
+     "tokens": 31369116.22460905,
+     "level": 1
+    },
+    {
+     "day": "2026-12-11",
+     "tokens": 32362574.93333333,
+     "level": 1
+    },
+    {
+     "day": "2026-12-12",
+     "tokens": 0,
+     "level": 0
+    },
+    {
+     "day": "2026-12-13",
+     "tokens": 0,
+     "level": 0
+    }
+   ],
+   [
+    {
+     "day": "2026-12-14",
+     "tokens": 22571300.784753088,
+     "level": 1
+    },
+    {
+     "day": "2026-12-15",
+     "tokens": 23735503.3287037,
+     "level": 1
+    },
+    {
+     "day": "2026-12-16",
+     "tokens": 42036609.81337448,
+     "level": 3
+    },
+    {
+     "day": "2026-12-17",
+     "tokens": 45272034.24271605,
+     "level": 4
+    },
+    {
+     "day": "2026-12-18",
+     "tokens": 23451151.637818933,
+     "level": 1
+    },
+    {
+     "day": "2026-12-19",
+     "tokens": 23574470.5904321,
+     "level": 1
+    },
+    {
+     "day": "2026-12-20",
+     "tokens": 37121970.137777776,
+     "level": 2
+    }
+   ],
+   [
+    {
+     "day": "2026-12-21",
+     "tokens": 37819752.82397119,
+     "level": 3
+    },
+    {
+     "day": "2026-12-22",
+     "tokens": 34011307.82032922,
+     "level": 2
+    },
+    {
+     "day": "2026-12-23",
+     "tokens": 34228417.8254321,
+     "level": 2
+    },
+    {
+     "day": "2026-12-24",
+     "tokens": 31184630.799979422,
+     "level": 1
+    },
+    {
+     "day": "2026-12-25",
+     "tokens": 18583165.94707819,
+     "level": 1
+    },
+    {
+     "day": "2026-12-26",
+     "tokens": 36467415.10030864,
+     "level": 2
+    },
+    {
+     "day": "2026-12-27",
+     "tokens": 0,
+     "level": null
+    }
+   ]
+  ],
+  "streak": 13,
+  "perPrompt": {
+   "points": [
+    {
+     "start": "2026-08-10",
+     "value": 2614581.4282104103
+    },
+    {
+     "start": "2026-08-17",
+     "value": 2667358.105479997
+    },
+    {
+     "start": "2026-08-24",
+     "value": 2312796.75142428
+    },
+    {
+     "start": "2026-08-31",
+     "value": 2515025.925490441
+    },
+    {
+     "start": "2026-09-07",
+     "value": 2453059.2867509946
+    },
+    {
+     "start": "2026-09-14",
+     "value": 2482473.223299598
+    },
+    {
+     "start": "2026-09-21",
+     "value": 2289050.504476778
+    },
+    {
+     "start": "2026-09-28",
+     "value": 2375717.1468318864
+    },
+    {
+     "start": "2026-10-05",
+     "value": 2177671.8352066753
+    },
+    {
+     "start": "2026-10-12",
+     "value": 2275899.7809332903
+    },
+    {
+     "start": "2026-10-19",
+     "value": 2087780.4831141345
+    },
+    {
+     "start": "2026-10-26",
+     "value": 2138967.3716432843
+    },
+    {
+     "start": "2026-11-02",
+     "value": 1930968.2420976532
+    },
+    {
+     "start": "2026-11-09",
+     "value": 2070889.7247543887
+    },
+    {
+     "start": "2026-11-16",
+     "value": 1820658.5331304104
+    },
+    {
+     "start": "2026-11-23",
+     "value": 1913375.260442387
+    },
+    {
+     "start": "2026-11-30",
+     "value": 1727089.648510238
+    },
+    {
+     "start": "2026-12-07",
+     "value": 1709497.4121719026
+    },
+    {
+     "start": "2026-12-14",
+     "value": 1613059.5595227862
+    },
+    {
+     "start": "2026-12-21",
+     "value": 1615921.7673705781
+    }
+   ],
+   "first": 2614581.4282104103,
+   "last": 1615921.7673705781,
+   "change": -0.38195775815763355
+  },
+  "mix": [
+   {
+    "family": "Opus",
+    "share": 0.49613933548010525
+   },
+   {
+    "family": "Sonnet",
+    "share": 0.3849628942777019
+   },
+   {
+    "family": "Haiku",
+    "share": 0.11889777024219286
+   }
+  ],
+  "projects": [
+   {
+    "name": "api-service",
+    "tokens": 118745320.78417695,
+    "share": 0.5175967628015085
+   },
+   {
+    "name": "research-paper",
+    "tokens": 43928178.00240741,
+    "share": 0.19147771532943023
+   },
+   {
+    "name": "landing-site",
+    "tokens": 37672380.80218107,
+    "share": 0.16420943765586182
+   }
+  ],
+  "months": [
+   {
+    "month": "2026-01",
+    "tokens": 0,
+    "prompts": 0
+   },
+   {
+    "month": "2026-02",
+    "tokens": 0,
+    "prompts": 0
+   },
+   {
+    "month": "2026-03",
+    "tokens": 0,
+    "prompts": 0
+   },
+   {
+    "month": "2026-04",
+    "tokens": 0,
+    "prompts": 0
+   },
+   {
+    "month": "2026-05",
+    "tokens": 0,
+    "prompts": 0
+   },
+   {
+    "month": "2026-06",
+    "tokens": 0,
+    "prompts": 0
+   },
+   {
+    "month": "2026-07",
+    "tokens": 794644749.1699585,
+    "prompts": 290
+   },
+   {
+    "month": "2026-08",
+    "tokens": 1050452900.0503708,
+    "prompts": 389
+   },
+   {
+    "month": "2026-09",
+    "tokens": 783920042.855967,
+    "prompts": 324
+   },
+   {
+    "month": "2026-10",
+    "tokens": 751243172.4213991,
+    "prompts": 346
+   },
+   {
+    "month": "2026-11",
+    "tokens": 728159606.6626132,
+    "prompts": 379
+   },
+   {
+    "month": "2026-12",
+    "tokens": 724338320.6598765,
+    "prompts": 437
+   }
+  ],
+  "insight": {
+   "text": "Tokens per prompt rose 31% against the last 4 weeks. Start fresh between tasks.",
+   "command": "/clear"
+  }
+ },
+ "tokalogError": null,
+ "modelId": "claude-opus-5-6",
+ "models": [
+  {
+   "id": "claude-fable-5-2",
+   "label": "Claude Fable 5.2",
+   "provider": "anthropic",
+   "contextWindow": 1000000,
+   "inputCostPerMTok": 8,
+   "outputCostPerMTok": 40
+  },
+  {
+   "id": "claude-opus-5-6",
+   "label": "Claude Opus 5.6",
+   "provider": "anthropic",
+   "contextWindow": 1000000,
+   "inputCostPerMTok": 4,
+   "outputCostPerMTok": 20
+  },
+  {
+   "id": "claude-opus-5",
+   "label": "Claude Opus 5",
+   "provider": "anthropic",
+   "contextWindow": 1000000,
+   "inputCostPerMTok": 5,
+   "outputCostPerMTok": 25
+  },
+  {
+   "id": "claude-sonnet-5-6",
+   "label": "Claude Sonnet 5.6",
+   "provider": "anthropic",
+   "contextWindow": 1000000,
+   "inputCostPerMTok": 2,
+   "outputCostPerMTok": 10
+  },
+  {
+   "id": "claude-haiku-5-5",
+   "label": "Claude Haiku 5.5",
+   "provider": "anthropic",
+   "contextWindow": 1000000,
+   "inputCostPerMTok": 0.1,
+   "outputCostPerMTok": 0.5
+  }
+ ],
+ "detectedModels": [
+  "claude-opus-5-6",
+  "claude-sonnet-5-6"
+ ],
+ "tabs": [
+  {
+   "uri": "file:///workspace/tokalator/pnpm-lock.yaml",
+   "label": "pnpm-lock.yaml",
+   "relativePath": "pnpm-lock.yaml",
+   "languageId": "typescript",
+   "estimatedTokens": 41300,
+   "isActive": false,
+   "isDirty": false
+  },
+  {
+   "uri": "file:///workspace/tokalator/src/core/contextMonitor.ts",
+   "label": "contextMonitor.ts",
+   "relativePath": "src/core/contextMonitor.ts",
+   "languageId": "typescript",
+   "estimatedTokens": 9800,
+   "isActive": true,
+   "isDirty": false
+  },
+  {
+   "uri": "file:///workspace/tokalator/src/webview/dashboardHtml.ts",
+   "label": "dashboardHtml.ts",
+   "relativePath": "src/webview/dashboardHtml.ts",
+   "languageId": "typescript",
+   "estimatedTokens": 7900,
+   "isActive": false,
+   "isDirty": true
+  },
+  {
+   "uri": "file:///workspace/tokalator/src/core/modelProfiles.ts",
+   "label": "modelProfiles.ts",
+   "relativePath": "src/core/modelProfiles.ts",
+   "languageId": "typescript",
+   "estimatedTokens": 4600,
+   "isActive": false,
+   "isDirty": false
+  },
+  {
+   "uri": "file:///workspace/tokalator/src/core/tokenBudgetEstimator.ts",
+   "label": "tokenBudgetEstimator.ts",
+   "relativePath": "src/core/tokenBudgetEstimator.ts",
+   "languageId": "typescript",
+   "estimatedTokens": 3100,
+   "isActive": false,
+   "isDirty": false
+  },
+  {
+   "uri": "file:///workspace/tokalator/CHANGELOG.md",
+   "label": "CHANGELOG.md",
+   "relativePath": "CHANGELOG.md",
+   "languageId": "typescript",
+   "estimatedTokens": 3000,
+   "isActive": false,
+   "isDirty": false
+  },
+  {
+   "uri": "file:///workspace/tokalator/__tests__/modelProfiles.test.ts",
+   "label": "modelProfiles.test.ts",
+   "relativePath": "__tests__/modelProfiles.test.ts",
+   "languageId": "typescript",
+   "estimatedTokens": 2200,
+   "isActive": false,
+   "isDirty": false
+  }
+ ],
+ "tokenizerLabel": "Claude tokenizer (approximate)",
+ "totalEstimatedTokens": 80400,
+ "windowCapacity": 1000000,
+ "budgetBreakdown": {
+  "files": 71900,
+  "systemPrompt": 2000,
+  "instructions": 2500,
+  "outputReservation": 4000
+ },
+ "claudeCodeEnabled": true,
+ "claudeCode": {
+  "logDirs": [],
+  "today": {
+   "messages": 184,
+   "sessions": 1,
+   "inputTokens": 2100,
+   "outputTokens": 96000,
+   "cacheReadTokens": 21200000,
+   "cacheWriteTokens": 610000,
+   "cost": 9.2184,
+   "unpricedMessages": 0,
+   "unpricedModels": []
+  },
+  "todayTurns": 18,
+  "week": {
+   "messages": 812,
+   "sessions": 1,
+   "inputTokens": 9800,
+   "outputTokens": 402000,
+   "cacheReadTokens": 116000000,
+   "cacheWriteTokens": 2480000,
+   "cost": 43.6792,
+   "unpricedMessages": 0,
+   "unpricedModels": []
+  },
+  "session": {
+   "messages": 141,
+   "sessions": 1,
+   "inputTokens": 1600,
+   "outputTokens": 71000,
+   "cacheReadTokens": 30100000,
+   "cacheWriteTokens": 450000,
+   "cost": 9.6964,
+   "unpricedMessages": 0,
+   "unpricedModels": [],
+   "model": "Claude Opus 5.6",
+   "modelId": "claude-opus-5-6",
+   "sessionId": "sample",
+   "startedAt": "",
+   "lastAt": "",
+   "turns": [],
+   "turnCount": 18,
+   "contextTokens": 640000,
+   "contextWindow": 1000000,
+   "avgGrowthPerTurn": 18000,
+   "turnsLeft": 20,
+   "subagentShare": 0.18,
+   "thinkingShare": 0.32,
+   "compactions": [
+    {
+     "timestamp": "",
+     "trigger": "auto",
+     "preTokens": 184000,
+     "postTokens": 41000
+    }
+   ]
+  },
+  "cacheHitRate": 0.97,
+  "byEntrypoint": [],
+  "todayByEntrypoint": [],
+  "lastActivityAt": "__NOW__"
+ },
+ "security": {
+  "found": 2,
+  "uncovered": 0,
+  "level": "protected",
+  "problems": 0
+ },
+ "memory": [
+  {
+   "scope": "project",
+   "kind": "instructions",
+   "load": "always",
+   "path": "/sample/CLAUDE.md",
+   "label": "CLAUDE.md",
+   "tokens": 1840,
+   "modified": ""
+  },
+  {
+   "scope": "project",
+   "kind": "instructions",
+   "load": "always",
+   "path": "/sample/~/.claude/CLAUDE.md",
+   "label": "~/.claude/CLAUDE.md",
+   "tokens": 620,
+   "modified": ""
+  },
+  {
+   "scope": "project",
+   "kind": "memory index",
+   "load": "always",
+   "path": "/sample/MEMORY.md",
+   "label": "MEMORY.md",
+   "tokens": 290,
+   "modified": ""
+  },
+  {
+   "scope": "project",
+   "kind": "skill",
+   "load": "on demand",
+   "path": "/sample/.claude/skills/release/SKILL.md",
+   "label": ".claude/skills/release/SKILL.md",
+   "tokens": 760,
+   "modified": ""
+  }
+ ],
+ "hooks": {
+  "managedOnly": false,
+  "files": [],
+  "entries": [
+   {
+    "scope": "user",
+    "file": "/sample/user/settings.json",
+    "event": "PreToolUse",
+    "matcher": "",
+    "type": "command",
+    "command": "~/bin/log-tool-call.sh",
+    "group": 0,
+    "index": 0,
+    "findings": [
+     {
+      "level": "warn",
+      "text": "No matcher: runs on every tool call."
+     }
+    ]
+   },
+   {
+    "scope": "project",
+    "file": "/sample/project/settings.json",
+    "event": "PostToolUse",
+    "matcher": "Edit|Write",
+    "type": "command",
+    "command": ".claude/hooks/format.sh",
+    "group": 0,
+    "index": 0,
+    "findings": []
+   }
+  ]
+ },
+ "toolUsage": {
+  "tools": [],
+  "mcp": [
+   {
+    "server": "tokalator",
+    "count": 12
+   }
+  ],
+  "hookRuns": [
+   {
+    "name": "PostToolUse:Edit|Write",
+    "count": 58,
+    "lastAt": ""
+   }
+  ],
+  "bashCalls": 214,
+  "clis": [
+   {
+    "name": "git status",
+    "count": 41,
+    "lastAt": ""
+   },
+   {
+    "name": "pnpm test",
+    "count": 33,
+    "lastAt": ""
+   },
+   {
+    "name": "pnpm build",
+    "count": 19,
+    "lastAt": ""
+   },
+   {
+    "name": "git diff",
+    "count": 17,
+    "lastAt": ""
+   },
+   {
+    "name": "gh pr",
+    "count": 9,
+    "lastAt": ""
+   }
+  ]
+ },
+ "insights": {
+  "sessionId": "sample",
+  "model": "claude-opus-5-6",
+  "harness": {
+   "total": 38200,
+   "share": 0.0382,
+   "sessions": 31,
+   "minSessions": 10,
+   "days": 14,
+   "byKind": {
+    "system": 2900,
+    "tool": 17900,
+    "skill": 9500,
+    "mcp": 4200,
+    "instructions": 2500,
+    "memory": 1200
+   },
+   "rows": [
+    {
+     "kind": "skill",
+     "name": "Skill listing (78)",
+     "tokens": 9500,
+     "uses": 2,
+     "sessions": 31,
+     "weeklyCost": 3.1
+    },
+    {
+     "kind": "mcp",
+     "name": "browser",
+     "tokens": 4200,
+     "uses": 0,
+     "sessions": 31,
+     "weeklyCost": 1.37
+    },
+    {
+     "kind": "tool",
+     "name": "Bash",
+     "tokens": 3100,
+     "uses": 214,
+     "sessions": 31,
+     "weeklyCost": 1.01
+    },
+    {
+     "kind": "mcp",
+     "name": "docs",
+     "tokens": 2600,
+     "uses": 41,
+     "sessions": 31,
+     "weeklyCost": 0.85
+    },
+    {
+     "kind": "instructions",
+     "name": "CLAUDE.md",
+     "tokens": 1840,
+     "uses": null,
+     "sessions": 31,
+     "weeklyCost": 0.6
+    },
+    {
+     "kind": "memory",
+     "name": "MEMORY.md",
+     "tokens": 290,
+     "uses": null,
+     "sessions": 31,
+     "weeklyCost": 0.09
+    }
+   ],
+   "suggestions": [
+    {
+     "id": "unused-mcp",
+     "line": "MCP server never used, disable it",
+     "name": "browser",
+     "tokens": 4200,
+     "weeklyCost": 1.37,
+     "sessionsUsed": 0,
+     "sessions": 31,
+     "action": {
+      "type": "setting",
+      "key": "disabledMcpjsonServers",
+      "target": "browser"
+     },
+     "command": "/mcp disable browser"
+    },
+    {
+     "id": "unused-plugin",
+     "line": "Plugin skills unused, disable the plugin",
+     "name": "design-kit",
+     "tokens": 3100,
+     "weeklyCost": 1.01,
+     "sessionsUsed": 0,
+     "sessions": 31,
+     "action": {
+      "type": "setting",
+      "key": "enabledPlugins",
+      "target": "design-kit"
+     }
+    }
+   ]
+  },
+  "waste": [
+   {
+    "rule": "repeated-read",
+    "line": "Same file read again",
+    "count": 6,
+    "tokens": 4100
+   },
+   {
+    "rule": "large-result",
+    "line": "Very large tool result",
+    "count": 2,
+    "tokens": 26000
+   }
+  ],
+  "tools": {
+   "total": 71,
+   "resultTokens": 38000,
+   "rows": [
+    {
+     "name": "Read",
+     "count": 24,
+     "latest": false
+    },
+    {
+     "name": "Edit",
+     "count": 13,
+     "latest": true
+    },
+    {
+     "name": "Bash",
+     "count": 9,
+     "latest": false
+    },
+    {
+     "name": "Grep",
+     "count": 7,
+     "latest": false
+    },
+    {
+     "name": "MCP",
+     "count": 3,
+     "latest": false
+    }
+   ]
+  }
+ },
+ "advice": [
+  {
+   "id": "cheaper|lookup|claude-opus-5-6|high",
+   "kind": "cheaper",
+   "cls": "lookup",
+   "from": {
+    "model": "claude-opus-5-6",
+    "effort": "high"
+   },
+   "to": {
+    "model": "claude-sonnet-5-6",
+    "effort": "low"
+   },
+   "line": "Lookups: Sonnet 5.6 at low effort",
+   "turns": {
+    "cls": 46,
+    "from": 31,
+    "to": 15
+   },
+   "success": {
+    "from": 0.91,
+    "to": 0.89
+   },
+   "errorLoopRate": {
+    "from": 0.02,
+    "to": 0.03
+   },
+   "savingPerWeek": {
+    "lo": 6.2,
+    "hi": 9.4,
+    "unit": "usd"
+   },
+   "copy": [
+    "/model claude-sonnet-5-6"
+   ],
+   "note": ""
+  }
+ ],
+ "coach": {
+  "id": "compact",
+  "value": 100,
+  "title": "Compact before the window fills",
+  "command": "/compact focus on the auth refactor",
+  "reason": "Context is filling fast",
+  "evidence": [
+   {
+    "value": 0.64,
+    "unit": "pct",
+    "prefix": "ctx "
+   },
+   {
+    "value": 18000,
+    "unit": "tokens",
+    "prefix": "+",
+    "suffix": " / turn"
+   },
+   {
+    "value": 20,
+    "unit": "count",
+    "prefix": "~",
+    "suffix": " turns left"
+   }
+  ]
+ },
+ "updates": {
+  "installed": "2.1.325",
+  "latest": "2.1.329",
+  "versions": [
+   "2.1.329",
+   "2.1.328",
+   "2.1.327",
+   "2.1.326"
+  ],
+  "totalItems": 24,
+  "relevantCount": 3,
+  "rest": 21,
+  "removed": [],
+  "seen": false,
+  "items": [
+   {
+    "version": "2.1.329",
+    "kind": "added",
+    "title": "Added a \"Server message\" row to a server's page in `/mcp`",
+    "text": "Added a \"Server message\" row to a server's page in `/mcp` that shows the JSON-RPC error message of a remote HTTP MCP server that refuses the connection",
+    "reason": {
+     "kind": "mcp",
+     "name": "MCP",
+     "count": 3
+    },
+    "score": 6
+   },
+   {
+    "version": "2.1.329",
+    "kind": "added",
+    "title": "Added a trust dialog warning that says where hooks are declared",
+    "text": "Added a trust dialog warning that says where a folder's hooks are declared",
+    "reason": {
+     "kind": "hooks",
+     "name": "hooks",
+     "count": 58
+    },
+    "score": 6
+   },
+   {
+    "version": "2.1.329",
+    "kind": "added",
+    "title": "Added scheduled tasks, `/loop` wakeups and forks to `/tasks`",
+    "text": "Added this session's scheduled tasks, `/loop` wakeups, the goal and this conversation's forks to `/tasks`",
+    "reason": {
+     "kind": "command",
+     "name": "/loop",
+     "count": 6
+    },
+    "score": 10
+   }
+  ]
+ },
+ "catalogMeta": {
+  "updatedAt": "2026-11-20T00:00:00Z",
+  "source": "bundled"
+ }
+}

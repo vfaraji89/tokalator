@@ -17,11 +17,11 @@ module.exports = {
     }],
   },
   testMatch: [
-    '<rootDir>/test/unit/**/*.test.ts',
+    '<rootDir>/__tests__/**/*.test.ts',
   ],
   moduleFileExtensions: ['ts', 'js', 'json'],
   // Mock the vscode module since it's only available inside VS Code
   moduleNameMapper: {
-    '^vscode$': '<rootDir>/test/mocks/vscode.ts',
+    '^vscode$': '<rootDir>/__tests__/__mocks__/vscode.ts',
   },
 };

@@ -1,11 +1,12 @@
 {
-  "name": "tokalator-glossary",
-  "version": "4.2.0",
-  "description": "Generate source-linked GLOSSARY.md and SITE-MAP.md with review commands and local lifecycle hooks.",
+  "name": "tokalator",
+  "version": "4.26.0",
+  "description": "Context, cost and harness weight for Claude Code: usage, harness and waste reports, a status line, and source-linked code maps.",
   "author": {
-    "name": "Vahid Faraji"
+    "name": "Vahid Ay (Faraji)"
   },
-  "license": "MIT",
+  "types": "./types/index.d.ts",
+  "license": "AGPL-3.0-or-later",
   "repository": "https://github.com/vfaraji89/tokalator",
   "homepage": "https://tokalator.ai"
 }

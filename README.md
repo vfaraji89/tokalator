@@ -2,9 +2,9 @@
 
 # Tokalator
 
-**See every token your AI coding spends.**
+**See what Claude Code spends, and when a session goes bad.**
 
-Context budget, agent usage for Claude Code, Copilot and Codex, and code maps for your agents.
+Context, cache, usage limits, harness cost and usage history for Claude Code.
 
 [![VS Code Marketplace](https://img.shields.io/visual-studio-marketplace/v/vfaraji89.tokalator?label=VS%20Code&color=e3120b)](https://marketplace.visualstudio.com/items?itemName=vfaraji89.tokalator)
 [![Installs](https://img.shields.io/visual-studio-marketplace/i/vfaraji89.tokalator?color=0a0a0b)](https://marketplace.visualstudio.com/items?itemName=vfaraji89.tokalator)
@@ -13,17 +13,15 @@ Context budget, agent usage for Claude Code, Copilot and Codex, and code maps fo
 
 [Website](https://tokalator.ai) · [Install](https://marketplace.visualstudio.com/items?itemName=vfaraji89.tokalator) · [Try it in your browser](https://tokalator.ai/extension) · [Paper](https://arxiv.org/abs/2604.08290)
 
-![Tokalator dashboard](https://tokalator.ai/screenshots/dashboard-demo.gif)
-
 </div>
 
 ## What's here
 
 | Folder | What it is |
 | --- | --- |
-| [`tokalator-extension-vs/`](tokalator-extension-vs) | The VS Code extension: context budget, Claude Code turns with API-equivalent cost, tab relevance, 32 priced models, Secure Workspace and code maps |
-| [`claude-plugin/`](claude-plugin) | The Claude Code plugin: source-linked `GLOSSARY.md` and `SITE-MAP.md`, refreshed by lifecycle hooks |
-| [`tokalator-mcp/`](tokalator-mcp) | The MCP server and CLI: token counts, budgets and Claude Code usage in Claude Code and your terminal |
+| [`tokalator-extension-vs/`](tokalator-extension-vs) | The VS Code extension: Session, Harness and Tokalog tabs for Claude Code, plus Secure Workspace and workspace tools |
+| [`claude-plugin/`](claude-plugin) | The Claude Code plugin: source-linked `GLOSSARY.md` and `SITE-MAP.md`, kept fresh by a hook once you create them, `/tokalator:tokalog`, and `/tokalator-panel`, a live usage panel beside the chat |
+| [`tokalator-mcp/`](tokalator-mcp) | The MCP server and CLI: token counts, budgets, Claude Code usage and the `tokalog` ledger in your terminal |
 
 ## Quick start
 
@@ -33,18 +31,20 @@ Context budget, agent usage for Claude Code, Copilot and Codex, and code maps fo
 ext install vfaraji89.tokalator
 ```
 
-**Claude Code.** Clone this repo, then start Claude Code with the plugin:
+**Claude Code.** In the terminal or the app (2.1.275 or later):
 
 ```
-claude --plugin-dir /path/to/tokalator/claude-plugin
+/plugin install tokalator --marketplace vfaraji89/tokalator
 ```
 
-Run `/tokalator-glossary:code-review` or `/tokalator-glossary:refresh-context`.
+Run `/tokalator:doctor`, `/tokalator:harness` or `/tokalator:usage`. `/tokalator:statusline` shows the status line setting. `/tokalator-panel` opens a live usage panel beside the chat; it is tested on Claude Code 2.1.355.
+
+**GitHub Action.** Adds a usage and harness report to a job summary or PR comment after a Claude Code run. See [`action/README.md`](action/README.md).
 
 **MCP server and CLI.** Build it, then register it with Claude Code:
 
 ```
-cd tokalator-mcp && npm install && npm run build
+cd tokalator-mcp && pnpm install && pnpm build
 claude mcp add --transport stdio tokalator -- node "$PWD/build/index.js"
 ```
 
@@ -52,15 +52,25 @@ claude mcp add --transport stdio tokalator -- node "$PWD/build/index.js"
 
 ```
 cd tokalator-extension-vs
-npm install
-npm run lint && npm test
-npm run package
+pnpm install
+pnpm test
+pnpm package
 ```
+
+## Why only Claude Code?
+
+Each AI coding tool works differently and keeps changing. I use Claude Code myself, so I chose to follow one tool properly and make the experience better for people who use Claude Code like me.
+
+The 4.20.0 VSIX on [Releases](https://github.com/vfaraji89/tokalator/releases) still reads Codex and Copilot. It gets no support or fixes.
 
 ## Contributing
 
 Issues and pull requests are welcome. Please read [LICENSING.md](LICENSING.md) first. Security reports go through [SECURITY.md](SECURITY.md), not public issues.
 
+## Author
+
+Vahid Ay (Faraji), Istanbul. Also from the author: [Applied AI, Simplified](https://vfaraji89.github.io/applied-ai-simplified/), short docs on Claude and MCP, plain-language jargon and a map of the tools, for better AI coding.
+
 ## License
 
-AGPL-3.0-or-later, with commercial licences available; the Claude Code plugin is MIT. See [LICENSING.md](LICENSING.md). "Tokalator" and its logo are trademarks of the copyright holder.
+AGPL-3.0-or-later, with commercial licences available. "Tokalator" and its logo are trademarks of the copyright holder.

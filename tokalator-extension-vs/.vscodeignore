@@ -4,9 +4,11 @@ src/**
 tsconfig.json
 .gitignore
 **/*.map
-test/**
+__tests__/**
 scripts/**
+e2e/**
 jest.config.js
 evaluation/**
 eslint.config.mjs
 coverage/**
+media/readme/**

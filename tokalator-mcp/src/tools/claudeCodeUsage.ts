@@ -1,13 +1,15 @@
 import { createReadStream } from 'node:fs';
 import { readdir, stat } from 'node:fs/promises';
 import { homedir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
+import { repoRootOf } from '../core/trends/sources.js';
 import { createInterface } from 'node:readline';
 import { z } from 'zod';
 import { CLAUDE_CATALOG, CATALOG_UPDATED_AT } from '../core/catalog.generated.js';
 import {
   ClaudeCodeUsageCollector,
-  type UsageRates,
+  type PricedModel,
+  priceAt,
   type UsageTotals,
   cacheHitRate,
   entrypointLabel,
@@ -17,11 +19,11 @@ import {
   projectName,
   summarizeUsage,
 } from '../core/claudeCodeUsage.pure.js';
-import { bar, sparkline, ui } from '../core/ui.js';
+import { agentBead, bar, sparkline, ui } from '../core/ui.js';
 
 export const claudeCodeUsageSchema = {
   days: z.number().int().min(1).max(90).optional().describe('How many days back to include (default 7)'),
-  project: z.string().optional().describe('Project directory; defaults to the current working directory'),
+  project: z.string().max(4096).optional().describe('Project directory. Pass the current working directory; the default is where the session started'),
   all: z.boolean().optional().describe('Include every project instead of just the current one'),
 };
 
@@ -32,6 +34,7 @@ export interface UsageOptions {
 }
 
 export interface UsageReport {
+  recent: string[];
   scope: string;
   days: number;
   projects: number;
@@ -47,15 +50,19 @@ export interface UsageReport {
   catalogUpdatedAt: string;
 }
 
-const RATES = new Map(CLAUDE_CATALOG.map(m => [modelKey(m.id), m as UsageRates & { label: string }]));
-const ratesFor = (model: string) => RATES.get(modelKey(model));
-const label = (model: string) => RATES.get(modelKey(model))?.label ?? model;
+const RATES = new Map(CLAUDE_CATALOG.map(m => [modelKey(m.id), m as PricedModel & { label: string }]));
+export const ratesFor = (model: string, at?: string) => { const m = RATES.get(modelKey(model)); return m && priceAt(m, at); };
+export const label = (model: string) => RATES.get(modelKey(model))?.label ?? model;
 
-function projectsDir(): string {
+export function defaultProject(): string {
+  return process.env.CLAUDE_PROJECT_DIR || process.cwd();
+}
+
+export function projectsDir(): string {
   return join(process.env.CLAUDE_CONFIG_DIR || join(homedir(), '.claude'), 'projects');
 }
 
-async function logFiles(dir: string, since: number): Promise<string[]> {
+export async function logFiles(dir: string, since: number): Promise<string[]> {
   const out: string[] = [];
   for (const name of await readdir(dir).catch(() => [] as string[])) {
     const full = join(dir, name);
@@ -72,14 +79,72 @@ async function logFiles(dir: string, since: number): Promise<string[]> {
   return out;
 }
 
+export async function projectDirs(opts: { project?: string; all?: boolean }): Promise<string[]> {
+  return (await resolveProject(opts)).dirs;
+}
+
+const encodeDir = (dir: string) => dir.replace(/[^a-zA-Z0-9]/g, '-');
+
+/** The project's log folders. A subfolder without logs of its own resolves to the nearest parent, below home, that has them. */
+export async function resolveProject(opts: { project?: string; all?: boolean }): Promise<{ scope: string; dirs: string[] }> {
+  const root = projectsDir();
+  const names = await readdir(root).catch(() => [] as string[]);
+  if (opts.all) return { scope: 'all projects', dirs: names.map(name => join(root, name)) };
+  const start = resolve(opts.project ?? defaultProject());
+  const prefix = encodeDir(start);
+  const own = names.filter(name => name === prefix || name.startsWith(prefix + '-')).map(name => join(root, name));
+  const hasLogs = async (dir: string) => (await logFiles(dir, 0)).length > 0;
+  for (const dir of own) if (await hasLogs(dir)) return { scope: start, dirs: own };
+  for (let dir = dirname(start); dir !== homedir() && dir !== dirname(dir); dir = dirname(dir)) {
+    const logs = join(root, encodeDir(dir));
+    if (names.includes(encodeDir(dir)) && await hasLogs(logs)) return { scope: dir, dirs: [logs] };
+  }
+  return { scope: start, dirs: own };
+}
+
+/** Up to three project folders with the newest logs, for reports that found nothing. */
+export async function recentProjects(days: number): Promise<string[]> {
+  const root = projectsDir();
+  const found: { dir: string; at: number }[] = [];
+  for (const name of await readdir(root).catch(() => [] as string[])) {
+    const files = await logFiles(join(root, name), Date.now() - days * 86_400_000);
+    if (!files.length) continue;
+    const at = Math.max(...await Promise.all(files.map(f => stat(f).then(s => s.mtimeMs, () => 0))));
+    found.push({ dir: join(root, name), at });
+  }
+  const out: string[] = [];
+  for (const { dir } of found.sort((a, b) => b.at - a.at)) {
+    if (out.length === 3) break;
+    const cwd = await folderOf(dir);
+    if (cwd) out.push(cwd);
+  }
+  return out;
+}
+
+async function folderOf(logDir: string): Promise<string | null> {
+  for (const file of await logFiles(logDir, 0)) {
+    for await (const line of createInterface({ input: createReadStream(file, 'utf8'), crlfDelay: Infinity })) {
+      const match = /"cwd":("(?:[^"\\]|\\.)*")/.exec(line);
+      if (!match) continue;
+      const cwd = JSON.parse(match[1]) as string;
+      if (encodeDir(cwd) === basename(logDir)) return cwd;
+    }
+  }
+  return null;
+}
+
+export function nothingFound(what: string, days: number, scope: string, recent: string[]): string {
+  return [
+    `No Claude Code ${what} in the last ${days} days for ${scope}.`,
+    ...(recent.length ? ['Folders with recent logs:', ...recent.map(dir => `  ${dir}`)] : [`Logs are read from ${projectsDir()}.`]),
+    'Pass one as the project (--project <dir>), or include every project (--all) in usage.',
+  ].join('\n');
+}
+
 export async function claudeCodeUsage(opts: UsageOptions = {}): Promise<UsageReport> {
   const days = opts.days ?? 7;
   const since = Date.now() - days * 86_400_000;
-  const root = projectsDir();
-  const prefix = resolve(opts.project ?? process.cwd()).replace(/[^a-zA-Z0-9]/g, '-');
-  const dirs = (await readdir(root).catch(() => [] as string[]))
-    .filter(name => opts.all || name === prefix || name.startsWith(prefix + '-'))
-    .map(name => join(root, name));
+  const { scope, dirs } = await resolveProject(opts);
 
   const collector = new ClaudeCodeUsageCollector();
   for (const dir of dirs) {
@@ -100,7 +165,8 @@ export async function claudeCodeUsage(opts: UsageOptions = {}): Promise<UsageRep
   });
 
   return {
-    scope: opts.all ? 'all projects' : resolve(opts.project ?? process.cwd()),
+    scope,
+    recent: records.length ? [] : await recentProjects(days),
     days,
     projects: dirs.length,
     total,
@@ -109,7 +175,7 @@ export async function claudeCodeUsage(opts: UsageOptions = {}): Promise<UsageRep
     todayTurns: turns.filter(t => localDay(t.timestamp) === today).length,
     cacheHit: cacheHitRate(total),
     byModel: groupUsage(records, r => r.model, ratesFor).map(g => ({ model: label(g.key), totals: g.totals })),
-    byProject: groupUsage(records, r => projectName(r.cwd), ratesFor).map(g => ({ project: g.key, totals: g.totals })),
+    byProject: groupUsage(records, r => projectName(repoRootOf(r.cwd)), ratesFor).map(g => ({ project: g.key, totals: g.totals })),
     byClient: groupUsage(records, r => entrypointLabel(r.entrypoint), ratesFor).map(g => ({ client: g.key, totals: g.totals })),
     daily,
     catalogUpdatedAt: CATALOG_UPDATED_AT.slice(0, 10),
@@ -121,7 +187,7 @@ const tok = (n: number) => (n >= 1e9 ? `${(n / 1e9).toFixed(1)}B` : n >= 1e6 ? `
 
 export function formatUsage(r: UsageReport): string {
   if (r.total.messages === 0) {
-    return `No Claude Code activity in the last ${r.days} days for ${r.scope}.\nLogs are read from ${projectsDir()}. Use --all to include every project.`;
+    return nothingFound('activity', r.days, r.scope, r.recent);
   }
   const rows = (items: { name: string; totals: UsageTotals }[]) => {
     const top = Math.max(...items.map(i => i.totals.cost), 0);
@@ -131,7 +197,7 @@ export function formatUsage(r: UsageReport): string {
     ).join('\n');
   };
   return [
-    ui.bold(`Claude Code usage`) + ui.dim(`  ${r.scope}  ·  ${r.days === 1 ? "last day" : `last ${r.days} days`}  ·  ${r.projects} project folder${r.projects === 1 ? '' : 's'}`),
+    agentBead('claude-code') + ui.bold(`Claude Code usage`) + ui.dim(`  ${r.scope}  ·  ${r.days === 1 ? "last day" : `last ${r.days} days`}  ·  ${r.projects} project folder${r.projects === 1 ? '' : 's'}`),
     '',
     `  ${ui.dim('Today ')}  ${ui.bold(usd(r.today.cost))} API-equivalent  ${r.todayTurns} turns  ${r.today.messages} requests`,
     `  ${ui.dim('Period')}  ${ui.bold(usd(r.total.cost))} API-equivalent  ${r.turns} turns  ${r.total.messages} requests  ${r.total.sessions} session${r.total.sessions === 1 ? '' : 's'}`,
@@ -142,7 +208,7 @@ export function formatUsage(r: UsageReport): string {
     ui.bold('By model'),
     rows(r.byModel.map(m => ({ name: m.model, totals: m.totals }))),
     '',
-    ui.bold('By directory'),
+    ui.bold('By project'),
     rows(r.byProject.map(p => ({ name: p.project, totals: p.totals }))),
     '',
     ui.bold('By client'),
